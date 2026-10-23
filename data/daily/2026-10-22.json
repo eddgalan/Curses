@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "date": "2026-10-22",
   "timezone": "America/Mexico_City",
-  "saved_at": "2026-10-23T02:12:02Z",
+  "saved_at": "2026-10-23T03:42:12Z",
   "language": "es",
-  "methodology": "Instantánea de la búsqueda web realizada en esta conversación. Selección editorial para builders; no es una clasificación exhaustiva. Las fuentes respaldan los anuncios y documentos descritos, no prueban por sí solas su eficacia. Impactos y acciones son valoraciones editoriales. No se ejecutaron pruebas de productos ni las acciones recomendadas.",
+  "methodology": "Instantánea de la búsqueda web realizada en esta conversación. Selección editorial para builders; no es una clasificación exhaustiva. Las fuentes respaldan los anuncios y documentos descritos, no prueban por sí solas su eficacia. Impactos y acciones son valoraciones editoriales. No se ejecutaron pruebas de productos ni las acciones recomendadas. Actualización del 2026-10-23T03:42:12Z: nueva búsqueda web de noticias de los últimos siete días; se conservan intactas las cinco señales originales y se agregan cinco eventos distintos (19–22 de octubre). Las fuentes de las cinco nuevas señales se abrieron directamente. No se ejecutaron pruebas técnicas. El orden es editorial.",
   "signals": [
     {
       "id": "claude-duet",
@@ -198,6 +198,204 @@
       "status": {
         "verification": "secondary_sources_only",
         "availability": "Reportada por una fuente secundaria; disponibilidad sin confirmar directamente.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "anthropic-theorem-formal-verification",
+      "title": "Anthropic y Theorem publican verificación formal asistida por Claude",
+      "news_date": "2026-10-22",
+      "sources": [
+        {
+          "id": "anthropic-formal-verification",
+          "name": "Anthropic: LLMs are making formal software verification feasible at a much larger scale",
+          "url": "https://www.anthropic.com/research/formal-verification",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "Anthropic informa de pruebas Rocq para 239 puntos de entrada en 123 bibliotecas de OSS-Fuzz. Las propiedades se refieren a binarios RISC-V estáticos de un hilo, Linux y entradas menores de 64 MB; publica un subconjunto de pruebas y modelos.",
+        "source_ids": [
+          "anthropic-formal-verification"
+        ],
+        "limitations": [
+          "Los resultados son reportados por los autores; no se ejecutó el verificador aquí.",
+          "Las garantías dependen de especificaciones y componentes confiables; no cubren toda la biblioteca ni todos los errores.",
+          "No se extrapolan las garantías a despliegues x86 o ARM."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede ampliar el uso de verificación formal en dependencias críticas, si las especificaciones reflejan el entorno real."
+      },
+      "action": {
+        "recommendation": "Elegir una dependencia pequeña, revisar una prueba publicada y comprobar su especificación y supuestos antes de estimar costos de reproducirla.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Publicación y enlaces a artefactos disponibles; cobertura parcial y condicionada.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "metr-anthropic-august-risk-review",
+      "title": "METR cuestiona qué demuestran las evaluaciones de riesgo de Anthropic",
+      "news_date": "2026-10-20",
+      "sources": [
+        {
+          "id": "metr-risk-review",
+          "name": "METR: review of Anthropic's August 2026 misalignment risk report",
+          "url": "https://metr.org/blog/2026-10-20-misalignment-risk-report-august-2026-review/",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "METR coincide provisionalmente en un riesgo bajo para los modelos del informe de agosto, principalmente por capacidades limitadas. Cuestiona que la metodología detectaría un riesgo mayor y recomienda evaluar de extremo a extremo los sistemas de monitoreo.",
+        "source_ids": [
+          "metr-risk-review"
+        ],
+        "limitations": [
+          "La revisión es acotada al informe de agosto y a modelos cubiertos hasta el 15 de julio; no evalúa todos los modelos actuales.",
+          "METR declara acceso limitado para este trabajo y derecho de veto o redacción de Anthropic; no hubo redacciones ni cambios en conclusiones.",
+          "No se reprodujeron evaluaciones en esta búsqueda."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Sugiere exigir evidencia directa sobre controles de agentes, además de resultados de benchmarks."
+      },
+      "action": {
+        "recommendation": "Revisar los supuestos del monitoreo propio y diseñar una evaluación aislada que compruebe si detecta acciones fuera de política.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Revisión pública disponible; conclusiones limitadas al alcance y acceso descritos.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "aws-torchneuron-native-pytorch",
+      "title": "TorchNeuron anuncia un backend nativo de PyTorch para AWS Trainium",
+      "news_date": "2026-10-19",
+      "sources": [
+        {
+          "id": "pytorch-torchneuron",
+          "name": "PyTorch: Introducing TorchNeuron, Native PyTorch backend for AWS Trainium",
+          "url": "https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "La publicación anuncia ejecución eager, torch.compile y profiling para Trainium2 y Trainium3. Sitúa la apertura de la beta pública Apache 2.0 en el 20 de octubre, posterior al anuncio del 19.",
+        "source_ids": [
+          "pytorch-torchneuron"
+        ],
+        "limitations": [
+          "La fecha de noticia corresponde al anuncio, no a una instalación verificada de la beta.",
+          "No se comprobó compatibilidad con modelos propios ni se midieron costos o rendimiento.",
+          "Algunas capacidades se describen como experimentales o en beta privada."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Puede reducir el esfuerzo de portar cargas PyTorch a Trainium y ampliar las opciones de hardware."
+      },
+      "action": {
+        "recommendation": "Inventariar operadores del modelo objetivo y comparar compatibilidad, costo por tarea y esfuerzo de migración con el despliegue actual.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Beta pública anunciada para el 20 de octubre; instalación y disponibilidad concreta sin comprobar.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "nvidia-agent-knowledge-foundation",
+      "title": "NVIDIA amplía Agent Toolkit con Agent Knowledge Foundation",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "nvidia-knowledge-foundation",
+          "name": "NVIDIA: Agent Toolkit Expands, Grounding Enterprise Agents in Company Data",
+          "url": "https://blogs.nvidia.com/blog/enterprise-platforms-agent-toolkit/",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "NVIDIA presenta Agent Knowledge Foundation con bibliotecas CUDA-X, Auto-Ontology, Nemotron Retriever y la familia Kumo para conectar agentes con datos empresariales y predicciones sobre datos estructurados.",
+        "source_ids": [
+          "nvidia-knowledge-foundation"
+        ],
+        "limitations": [
+          "La evidencia procede del proveedor; no se reprodujeron integraciones ni resultados.",
+          "Disponibilidad, licencias y requisitos deben comprobarse por componente.",
+          "Este evento trata la capa de conocimiento; la arquitectura OpenShell ya registrada es un evento distinto."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Puede ayudar a agentes empresariales a recuperar información y usar relaciones de negocio como contexto."
+      },
+      "action": {
+        "recommendation": "Probar con datos sintéticos un caso de recuperación o predicción y medir exactitud, trazabilidad y latencia frente a una base sencilla.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Anuncio y documentación enlazada disponibles; adopción y acceso deben revisarse por componente.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "nvidia-confidential-bare-metal",
+      "title": "NVIDIA anuncia Confidential Bare Metal para cargas sensibles de IA",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "nvidia-confidential-announcement",
+          "name": "NVIDIA: Confidential Computing Expands",
+          "url": "https://blogs.nvidia.com/blog/confidential-computing-model-builders-infrastructure/",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        },
+        {
+          "id": "nvidia-confidential-docs",
+          "name": "NVIDIA: Confidential Bare Metal documentation, Dev/Beta",
+          "url": "https://docs.nvidia.com/confidential-computing/bare-metal/dev",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "NVIDIA anuncia una modalidad para servidores dedicados de terceros con atestación y controles de plataforma. La documentación describe cómo condicionar la entrega de secretos a una política de confianza.",
+        "source_ids": [
+          "nvidia-confidential-announcement",
+          "nvidia-confidential-docs"
+        ],
+        "limitations": [
+          "La documentación consultada está marcada Dev/Beta; no se confirma disponibilidad general.",
+          "El modelo de confianza sigue incluyendo al software y administradores del tenant; no protege al usuario frente al proveedor del modelo.",
+          "No se auditó el aislamiento ni se desplegó hardware."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede ampliar opciones para ejecutar modelos sensibles en infraestructura externa manteniendo controles sobre modelos y datos."
+      },
+      "action": {
+        "recommendation": "Comparar el modelo de amenazas con los requisitos del proyecto y consultar disponibilidad, hardware y costos antes de planificar una prueba.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Anuncio y documentación Dev/Beta disponibles; acceso concreto depende del proveedor y plataforma.",
         "validation": "not_independently_tested"
       }
     }
