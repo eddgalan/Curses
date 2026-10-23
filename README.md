@@ -51,7 +51,31 @@ The repository now includes a local data contract and the first daily research s
 - `docs/daily-signals-contract.md`: field definitions, evidence rules, and validation requirements.
 - `data/daily/2026-10-22.json`: five researched signals, including sources, evidence, impact, recommended actions, and verification status.
 
-These are local artifacts; automated collection and runnable project commands are not implemented yet.
+Automated collection is not implemented. Query saved signals with Python 3.9+ (standard library only):
+
+```bash
+python3 scripts/query-signals.py --day 2026-10-22 --limit 3 --sort impact --order desc
+```
+
+`--day` (alias `--date`) defaults to today in `America/Mexico_City`; `--limit` (alias `-n`) defaults to 5.
+`--sort` accepts `news_date` (default), `impact`, `title`, or `original`; `--order` accepts `asc` or `desc` (default).
+Impact ranks `high > medium_high > medium > low`; equal values preserve file order. For `original`, `asc`
+preserves file order and `desc` reverses it. Sorting happens before limiting. If fewer than N signals exist,
+all available signals are returned. `--data-dir PATH` overrides the default repository `data/daily/` directory.
+
+Success writes JSON to stdout, including `total`, `returned`, `query`, and complete `signals`. Errors write JSON
+to stderr with a nonzero exit code; a missing date never falls back to another day. The command does not modify files.
+Query output is a selection envelope, not a daily snapshot; the tool checks version, dates, sortable fields,
+and unique IDs, but does not perform full JSON Schema validation.
+
+`scripts/` contains the local query tool; `tests/` contains its Python CLI tests. Run them with:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+The `skills/ai-radar-query/` skill runs this tool for saved-signal requests. The `skills/ai-radar-news/` skill
+handles fresh web research and daily collection.
 
 ## Target Stack
 
