@@ -43,6 +43,16 @@ The starter contains:
 
 The first class uses this state to show how `AGENTS.md` changes the way Codex understands a project before writing code.
 
+## Daily Research Snapshots
+
+The repository now includes a local data contract and the first daily research snapshot:
+
+- `schemas/daily-signals.schema.json`: version 1.0.0 JSON Schema for daily signals.
+- `docs/daily-signals-contract.md`: field definitions, evidence rules, and validation requirements.
+- `data/daily/2026-10-22.json`: five researched signals, including sources, evidence, impact, recommended actions, and verification status.
+
+These are local artifacts; automated collection and runnable project commands are not implemented yet.
+
 ## Target Stack
 
 The stack should be kept simple so the course focus is Codex, not the framework.

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Radar Daily Signals",
+  "description": "Version 1.0.0 daily research snapshot. Impact and actions are editorial assessments.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "date",
+    "timezone",
+    "saved_at",
+    "language",
+    "methodology",
+    "signals"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "timezone": {
+      "const": "America/Mexico_City"
+    },
+    "saved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "language": {
+      "const": "es"
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "news_date",
+          "sources",
+          "evidence",
+          "impact",
+          "action",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "news_date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "url",
+                "type",
+                "accessed_on"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "type": {
+                  "enum": [
+                    "primary",
+                    "secondary"
+                  ]
+                },
+                "accessed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "summary",
+              "source_ids",
+              "limitations"
+            ],
+            "properties": {
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "impact": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "assessment"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "low",
+                  "medium",
+                  "medium_high",
+                  "high"
+                ]
+              },
+              "assessment": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "action": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "recommendation",
+              "execution_status"
+            ],
+            "properties": {
+              "recommendation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "execution_status": {
+                "const": "not_executed"
+              }
+            }
+          },
+          "status": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "verification",
+              "availability",
+              "validation"
+            ],
+            "properties": {
+              "verification": {
+                "enum": [
+                  "primary_source_confirmed",
+                  "secondary_sources_only"
+                ]
+              },
+              "availability": {
+                "type": "string",
+                "minLength": 1
+              },
+              "validation": {
+                "const": "not_independently_tested"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

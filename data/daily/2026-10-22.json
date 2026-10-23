@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-10-22",
+  "timezone": "America/Mexico_City",
+  "saved_at": "2026-10-23T02:12:02Z",
+  "language": "es",
+  "methodology": "Instantánea de la búsqueda web realizada en esta conversación. Selección editorial para builders; no es una clasificación exhaustiva. Las fuentes respaldan los anuncios y documentos descritos, no prueban por sí solas su eficacia. Impactos y acciones son valoraciones editoriales. No se ejecutaron pruebas de productos ni las acciones recomendadas.",
+  "signals": [
+    {
+      "id": "claude-duet",
+      "title": "Claude Duet: agentes que continúan trabajando en segundo plano",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "anthropic-duet",
+          "name": "Anthropic: Introducing Claude Duet",
+          "url": "https://claude.com/resources/articles/claude-duet",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "Anthropic anuncia una versión preliminar que revisa aplicaciones conectadas, prepara resúmenes y continúa tareas. El acceso comienza por lista de espera para suscriptores Pro y Max de Estados Unidos.",
+        "source_ids": [
+          "anthropic-duet"
+        ],
+        "limitations": [
+          "La evidencia procede del proveedor.",
+          "No se midieron errores, ahorro de tiempo ni intervenciones necesarias."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede automatizar trabajo administrativo y coordinar tareas entre aplicaciones."
+      },
+      "action": {
+        "recommendation": "Evaluar un flujo acotado, como preparar un resumen diario; medir errores, tiempo ahorrado e intervenciones necesarias.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Versión preliminar; acceso limitado por lista de espera, plan y región.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "deepseek-deepinfer",
+      "title": "DeepInfer: DeepSeek abre su motor de inferencia",
+      "news_date": "2026-10-20",
+      "sources": [
+        {
+          "id": "deepinfer-repo",
+          "name": "DeepSeek: repositorio oficial DeepInfer",
+          "url": "https://github.com/deepseek-ai/DeepInfer",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        },
+        {
+          "id": "deepinfer-release",
+          "name": "NYU Shanghai: reporte de publicación de DeepInfer",
+          "url": "https://rits.shanghai.nyu.edu/ai/deepseek-open-sources-deepinfer-its-production-inference-engine/",
+          "type": "secondary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "El repositorio publica código Apache 2.0 para inferencia offline de DeepSeek-V4.1-Flash, documenta hardware compatible y componentes ausentes para un servicio completo. NYU Shanghai sitúa la publicación el 20 de octubre.",
+        "source_ids": [
+          "deepinfer-repo",
+          "deepinfer-release"
+        ],
+        "limitations": [
+          "No se reprodujeron benchmarks.",
+          "La entrega no incluye todos los componentes de un servicio de inferencia completo.",
+          "La fecha de lanzamiento está respaldada por una fuente secundaria."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede ayudar a equipos que operan modelos a gran escala; su utilidad inmediata depende del hardware y la capacidad operativa."
+      },
+      "action": {
+        "recommendation": "Revisar requisitos y comparar costos totales con una API antes de plantear una instalación.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Código disponible; requiere infraestructura especializada y componentes adicionales.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "1password-for-agents",
+      "title": "1Password for Agents: autenticación sin entregar contraseñas al modelo",
+      "news_date": "2026-10-22",
+      "sources": [
+        {
+          "id": "1password-announcement",
+          "name": "1Password: comunicado distribuido por Business Wire",
+          "url": "https://www.businesswire.com/news/home/20261022810032/en/1Password-for-Agents-Launches-as-the-Trust-Layer-for-Personal-AI-Agents",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "El comunicado describe solicitudes de acceso aprobadas en el dispositivo del usuario y credenciales insertadas directamente en formularios sin enviarlas al agente. Algunas integraciones continúan en desarrollo.",
+        "source_ids": [
+          "1password-announcement"
+        ],
+        "limitations": [
+          "Las garantías de seguridad son afirmaciones del proveedor; no se auditaron aquí.",
+          "La disponibilidad debe confirmarse para cada integración."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede facilitar que agentes operen en cuentas personales o empresariales manteniendo las credenciales fuera del contexto del modelo."
+      },
+      "action": {
+        "recommendation": "Confirmar disponibilidad para el agente elegido y probar autorización, rechazo y alcance del acceso con una cuenta de prueba.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Plataforma anunciada; disponibilidad variable según integración.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "nvidia-openshell-reference-architecture",
+      "title": "NVIDIA publica una arquitectura para controlar agentes",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "nvidia-openshell",
+          "name": "NVIDIA: publicación técnica de OpenShell Reference Architecture",
+          "url": "https://developer.nvidia.com/blog/how-nvidia-openshell-reference-architecture-secures-and-governs-ai-agent-workloads-at-scale/",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "La publicación técnica documenta aislamiento de ejecución, supervisión externa y verificación de políticas mediante OpenShell, con opciones de protección adicionales mediante hardware.",
+        "source_ids": [
+          "nvidia-openshell"
+        ],
+        "limitations": [
+          "Documentación del proveedor; eficacia no evaluada independientemente en esta búsqueda.",
+          "No se desplegó la arquitectura ni se comprobaron bloqueos de acciones."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede aportar controles para empresas que ejecutan agentes con acceso a herramientas y datos internos."
+      },
+      "action": {
+        "recommendation": "Revisar cómo aplicar permisos mínimos y registros de acceso; comprobar con pruebas que las acciones prohibidas se bloquean.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Arquitectura documentada; requisitos y disponibilidad de componentes deben revisarse antes de adoptarla.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "canva-craft",
+      "title": "Canva Craft: generación de imágenes orientada al diseño",
+      "news_date": "2026-10-22",
+      "sources": [
+        {
+          "id": "canva-craft-coverage",
+          "name": "Superintelligence News: cobertura de Canva Craft",
+          "url": "https://superintelligencenews.com/ai-fields/large-language-models/canva-image-generation-model-launch/",
+          "type": "secondary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "La cobertura reporta un modelo propio integrado en Dream Lab, con planificación de composición y salida de hasta 2K.",
+        "source_ids": [
+          "canva-craft-coverage"
+        ],
+        "limitations": [
+          "No se pudo verificar directamente el anuncio oficial.",
+          "Disponibilidad, calidad y especificaciones requieren confirmación primaria.",
+          "No se probaron imágenes ni legibilidad del texto en español."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Podría agilizar la creación de materiales visuales dentro del flujo de diseño."
+      },
+      "action": {
+        "recommendation": "Verificar disponibilidad y comparar legibilidad del texto, composición y tiempo de corrección con ejemplos en español.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "secondary_sources_only",
+        "availability": "Reportada por una fuente secundaria; disponibilidad sin confirmar directamente.",
+        "validation": "not_independently_tested"
+      }
+    }
+  ]
+}
