@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "date": "2026-10-22",
   "timezone": "America/Mexico_City",
-  "saved_at": "2026-10-23T03:42:12Z",
+  "saved_at": "2026-10-23T04:09:24Z",
   "language": "es",
-  "methodology": "Instantánea de la búsqueda web realizada en esta conversación. Selección editorial para builders; no es una clasificación exhaustiva. Las fuentes respaldan los anuncios y documentos descritos, no prueban por sí solas su eficacia. Impactos y acciones son valoraciones editoriales. No se ejecutaron pruebas de productos ni las acciones recomendadas. Actualización del 2026-10-23T03:42:12Z: nueva búsqueda web de noticias de los últimos siete días; se conservan intactas las cinco señales originales y se agregan cinco eventos distintos (19–22 de octubre). Las fuentes de las cinco nuevas señales se abrieron directamente. No se ejecutaron pruebas técnicas. El orden es editorial.",
+  "methodology": "Instantánea de la búsqueda web realizada en esta conversación. Selección editorial para builders; no es una clasificación exhaustiva. Las fuentes respaldan los anuncios y documentos descritos, no prueban por sí solas su eficacia. Impactos y acciones son valoraciones editoriales. No se ejecutaron pruebas de productos ni las acciones recomendadas. Actualización del 2026-10-23T03:42:12Z: nueva búsqueda web de noticias de los últimos siete días; se conservan intactas las cinco señales originales y se agregan cinco eventos distintos (19–22 de octubre). Las fuentes de las cinco nuevas señales se abrieron directamente. No se ejecutaron pruebas técnicas. El orden es editorial. Actualización paralela del 2026-10-23T04:09:24Z: tres agentes independientes buscaron en 16–22 de octubre, respectivamente fuentes oficiales (sin repositorios técnicos), comunidad y medios secundarios. Se seleccionaron dos señales oficiales, una de comunidad y dos periodísticas tras contrastar y deduplicar. Se preservan las diez señales previas. La clasificación primary/secondary describe la procedencia de cada afirmación: un anuncio de sus fundadores en comunidad es fuente primaria del anuncio, no validación del producto. La trazabilidad por carril figura en los nombres de fuentes y las limitaciones. El coordinador reabrió las cinco fuentes principales salvo el hilo HN, consultado por el agente de comunidad, y sí consultó la web oficial Alter.",
   "signals": [
     {
       "id": "claude-duet",
@@ -396,6 +396,206 @@
       "status": {
         "verification": "primary_source_confirmed",
         "availability": "Anuncio y documentación Dev/Beta disponibles; acceso concreto depende del proveedor y plataforma.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "google-meet-63-language-speech-translation",
+      "title": "Google Meet amplía la traducción de voz a 63 idiomas",
+      "news_date": "2026-10-22",
+      "sources": [
+        {
+          "id": "google-meet-official",
+          "name": "Google Workspace Updates (carril oficial): traducción de voz a 63 idiomas",
+          "url": "https://workspaceupdates.googleblog.com/2026/10/real-time-speech-translation-in-google-Meet-expands-to-63-languages-with-automatic-language-detection.html",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "Google anuncia traducción entre 63 idiomas con detección automática y preferencias por participante. El despliegue Rapid Release empieza el 22 de octubre; Scheduled Release empieza el 2 de noviembre.",
+        "source_ids": [
+          "google-meet-official"
+        ],
+        "limitations": [
+          "Anuncio oficial; calidad y latencia no medidas aquí.",
+          "Requiere plan elegible y tiene restricciones por escenario, región y edad.",
+          "No está disponible en grabaciones ni reuniones con cifrado del lado del cliente."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Puede facilitar reuniones internacionales y elevar las expectativas sobre traducción integrada."
+      },
+      "action": {
+        "recommendation": "Probar español e inglés con vocabulario técnico en una cuenta elegible; registrar errores, demora y correcciones.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Despliegue gradual desde el 22 de octubre; fechas y acceso dependen del dominio y plan.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "claude-security-continuous-monitoring",
+      "title": "Claude Security incorpora monitoreo continuo y seguimiento de correcciones",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "claude-security-official",
+          "name": "Anthropic (carril oficial): Claude Security now scans continuously and tracks fixes",
+          "url": "https://claude.com/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "Anthropic anuncia análisis de cambios, seguimiento y reapertura de hallazgos, contexto de amenazas y conexiones mediante API, webhooks y MCP. La actualización está en beta pública para Claude Enterprise.",
+        "source_ids": [
+          "claude-security-official"
+        ],
+        "limitations": [
+          "La fuente es un anuncio corporativo, no un repositorio técnico.",
+          "Cobertura y eficacia reportadas por el proveedor, sin pruebas propias.",
+          "Los créditos promocionales no determinan el costo permanente."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Puede integrar la detección y seguimiento de problemas de seguridad en el flujo de desarrollo."
+      },
+      "action": {
+        "recommendation": "Evaluar un proyecto aislado con fallos conocidos; medir falsos positivos y comprobar cierre y reapertura de hallazgos.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Beta pública anunciada para clientes Claude Enterprise desde el 21 de octubre.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "alter-launch-hn-agent-permissions",
+      "title": "La comunidad debate controles de permisos por usuario para agentes con Alter",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "alter-launch-hn",
+          "name": "Hacker News (carril comunidad): Launch HN de Alter",
+          "url": "https://news.ycombinator.com/item?id=50176908",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        },
+        {
+          "id": "alter-official",
+          "name": "Alter: presentación oficial de controles de acceso para agentes",
+          "url": "https://alterauth.com/",
+          "type": "primary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "Los fundadores presentan en Launch HN un proxy que conserva credenciales y evalúa políticas por petición. La web oficial describe permisos por agente, aprobación humana y auditoría. El hilo plantea límites como credenciales fuera del proxy y presupuestos diarios.",
+        "source_ids": [
+          "alter-launch-hn",
+          "alter-official"
+        ],
+        "limitations": [
+          "Hilo de lanzamiento y afirmaciones del proveedor; comentarios y votos no validan seguridad o eficacia.",
+          "El agente de comunidad consultó el hilo; la reapertura desde el agente coordinador no estuvo disponible. La web oficial sí se abrió.",
+          "Las credenciales que el agente obtenga por otras rutas pueden quedar fuera del control del proxy.",
+          "Fecha del hilo: 21 de octubre a las 06:42 UTC; no se presupone fecha anterior de disponibilidad comercial."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Puede aportar separación de permisos para agentes compartidos entre varios usuarios."
+      },
+      "action": {
+        "recommendation": "Probar dos usuarios con permisos distintos y credenciales de prueba; comprobar denegaciones, aprobación humana y registro de intentos repetidos.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Producto presentado públicamente; garantías y límites sin evaluación independiente.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "reported-ai-agent-website-intrusions",
+      "title": "Prensa reporta intrusiones con agentes de IA contra más de cien sitios",
+      "news_date": "2026-10-19",
+      "sources": [
+        {
+          "id": "toms-hardware-agent-intrusions",
+          "name": "Tom’s Hardware (carril medios secundarios): reporte de ataques con agentes",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/a-chinese-hacker-used-ai-agents-to-break-into-more-than-100-company-websites-deere-and-sharkninja-among-websites-hit-by-open-source-ai-powered-problem-solving-platform-demo",
+          "type": "secondary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "Tom’s Hardware atribuye a NorForge y Reuters observaciones de un operador que habría intentado acceder a más de 1.200 sitios y comprometido más de cien. La información cubre observaciones hasta la semana terminada el 18 de octubre.",
+        "source_ids": [
+          "toms-hardware-agent-intrusions"
+        ],
+        "limitations": [
+          "La fecha de noticia corresponde a publicación; no se conoce la fecha exacta de cada intrusión.",
+          "No se examinaron registros originales; Reuters enlazado no fue accesible para el agente de medios.",
+          "SharkNinja describió un impacto limitado al sitio de información de soporte; no se generaliza a toda su infraestructura."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Refuerza la necesidad de revisar exposición pública y privilegios de herramientas accesibles por agentes."
+      },
+      "action": {
+        "recommendation": "Revisar superficies expuestas y permisos; comprobar en un entorno autorizado que solicitudes no permitidas no alcancen sistemas internos.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "secondary_sources_only",
+        "availability": "Incidente reportado por prensa; confirmación técnica independiente pendiente, no es un producto.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "nvidia-modular-ai-data-centers-berlin",
+      "title": "AP reporta la propuesta de centros modulares de IA de NVIDIA en Berlín",
+      "news_date": "2026-10-21",
+      "sources": [
+        {
+          "id": "ap-riverbender-modular-centers",
+          "name": "Associated Press vía RiverBender (carril medios secundarios): centros de datos modulares",
+          "url": "https://secondary-mobile.riverbender.com/topnews/details.cfm?id=523787",
+          "type": "secondary",
+          "accessed_on": "2026-10-22"
+        }
+      ],
+      "evidence": {
+        "summary": "AP relata la presentación de un centro modular Vera Rubin construido por socios en GTC Berlín. Atribuye a Jensen Huang la afirmación de que instalarlo en un sitio preparado podría tomar días en lugar de meses.",
+        "source_ids": [
+          "ap-riverbender-modular-centers"
+        ],
+        "limitations": [
+          "Se consultó la republicación identificada como Associated Press; el original de AP no abrió.",
+          "La reducción de plazo es una afirmación del proveedor, no una medición independiente.",
+          "No se verificó disponibilidad comercial ni costos; el plazo descrito presupone un sitio preparado.",
+          "La señal se centra en centros modulares, un evento distinto de OpenShell ya registrado."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Puede cambiar la planificación de capacidad para operadores regionales y organizaciones con infraestructura propia."
+      },
+      "action": {
+        "recommendation": "Solicitar requisitos eléctricos, refrigeración, costos, disponibilidad y plazos verificables antes de presupuestar.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "secondary_sources_only",
+        "availability": "Anuncio reportado en el evento del 21 de octubre; entregas comerciales sin confirmar.",
         "validation": "not_independently_tested"
       }
     }
