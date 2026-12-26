@@ -75,7 +75,57 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 The `skills/ai-radar-query/` skill runs this tool for saved-signal requests. The `skills/ai-radar-news/` skill
-handles fresh web research and daily collection.
+handles fresh web research and daily collection. It reads active sources from the
+[AI Radar Resources](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa) table in Notion before searching the web.
+`config/resources.json` stores the last complete read, grouped by source category for the research subagents.
+If Notion is unavailable, the skill reports whether it used the cache or continued with open web discovery.
+
+## Weekly Persistence
+
+Weekly collections use the saved daily snapshots. They group by capture date, Monday through Sunday in
+`America/Mexico_City`, and preserve the original news date. When the same signal ID appears on multiple
+days, the latest capture supplies its payload. The collection records included and missing days and preserves
+each included day's methodology, including any Notion fallback.
+
+With Node.js 24, install the pinned dependencies and preview a closed week from the repository root.
+
+```bash
+npm ci
+npm run save-weekly -- --week-start 2026-10-19
+npm test
+```
+
+Omit `--week-start` to use the latest closed week. A preview needs no credentials and makes no network request.
+After reviewing its coverage, use `npm run save-weekly -- --week-start YYYY-MM-DD --apply` to write through the API.
+Add `--allow-partial` only when the missing dates are accepted. The `guardar-semanales-airadar` skill follows the
+same workflow. The news skill hands off only when weekly persistence was requested.
+
+### Development setup
+
+1. In the Supabase plugin, select the approved organization and development project and verify `SELECT 1`.
+   Apply the versioned migration in `supabase/migrations/` to that project. The migration installs a private
+   `ai_radar` schema with `weekly_snapshots` and `weekly_signals`. Keep this schema outside the Supabase Data API.
+2. In an approved Postgres admin session, provision the runtime login separately. For example, in `psql` run
+   `CREATE ROLE ai_radar_api LOGIN INHERIT IN ROLE ai_radar_writer;` and then `\password ai_radar_api` to set a
+   generated password interactively. Use the login in the project's shared transaction pooler URL, with the
+   username `ai_radar_api.<project-ref>`. The API uses a single connection per warm instance, validates TLS
+   certificates, and disables prepared statements. The runtime role can read and insert weekly rows.
+3. Configure `SUPABASE_DATABASE_URL` and a generated `AIRADAR_WRITE_TOKEN` for the approved Vercel Preview
+   deployment backed by `ai-radar-dev`. Set `AIRADAR_API_URL` to that deployment's base URL and the same `AIRADAR_WRITE_TOKEN` for the
+   caller. The caller does not need the Postgres URL. See `.env.example` for variable names and keep values
+   in local untracked environment files or your secret store.
+4. Verify a synthetic write in development before importing historical data. Verify the resulting rows with the
+   Supabase plugin. Repeat the request and check it returns the same ID without adding rows.
+
+`POST /api/weekly-snapshots` requires `Authorization: Bearer <token>` and a JSON body with `week_start`,
+`snapshots` (complete daily contract 1.0.0 objects), and optional `allow_partial`. Its response contains the
+collection `id`, `created`, `week_start`, `included_days`, `missing_days`, and `signal_count`. A new collection
+returns `201`, an identical retry `200`, a partial week awaiting approval `409`, and a storage outage `503`.
+Changed collection content creates a new immutable version. Use the same input after an unconfirmed write.
+
+Creating cloud resources, applying the migration or provisioning a login remotely, setting Vercel secrets and
+deploying, importing history, enabling a schedule, and promoting to production each require their applicable
+approval. Verify the target project before any remote write.
 
 ## Target Stack
 

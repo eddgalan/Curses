@@ -13,6 +13,25 @@ In the AI Radar repository, read local instructions and consult `README.md`, `do
 
 The usual AI Radar workflow includes presenting signals and saving a local daily JSON file. Respect requests that limit the task to research or presentation. Outside the repository, present the signals; save files only in a location specified or established by context. Do not install tools, deploy services, or execute recommended actions as part of collecting news.
 
+## Load and Assign Sources
+
+Before any web search for a fresh collection, query the Notion table [AI Radar Resources](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa). Use the Notion connector's `query_data_sources` in `rows` mode with `data_source_url: collection://43e7760b-1959-81f8-940b-000ba3391d7b`. Filter `Activa` with `propertyType: checkbox`, `operator: checkbox_is`, and `value: {"type":"exact","value":true}` inside an `and` filter group. Follow `next_cursor` with `start_cursor` until all pages are read.
+
+Normalize each active row using `Fuente` for `name`, `userDefined:URL` for `url` (the URL column, not the row's Notion link), and `Categoría` for the group. Accept nonempty names and valid HTTPS URLs. Deduplicate URLs within each group and report invalid rows by name when possible. In the repository, refresh `config/resources.json` after a complete successful read. Its shape is `{"notion_data_source":"collection://…","synced_at":"<UTC ISO 8601 timestamp>","sources_by_category":{"fuentes_oficial":[],"repo_tecnico":[],"comunidad":[],"medio_secundario":[]}}`, with `{ "name": "…", "url": "https://…" }` entries. Keep all four groups and reflect removals and deactivations, including a successful response with zero active rows. Write the complete cache in one replacement. If the refresh cannot be written, use the live data and report the cache write failure.
+
+When the connector is unavailable or the query fails, times out, or returns an incomplete result, preserve the existing cache. Use it if it has the expected data source, a valid `synced_at`, and valid groups and entries. State in the final response and the saved snapshot's `methodology` that Notion was unavailable, why if known, and the cache's `synced_at` if used. If the cache is missing, invalid, or empty, continue with open web discovery and report that fallback. If Notion successfully returns no usable sources, report that and use open web discovery without reviving old cached entries.
+
+Assign one nonempty group to each research subagent when delegation is available. Pass only that group's sources, the search interval, and the expected output of candidate events with direct evidence links and limitations. If delegation is unavailable, research the same groups in separate passes. Search the assigned sources first, and expand on the web for coverage or corroboration when needed.
+
+| Group | Research focus |
+| --- | --- |
+| `fuentes_oficial` | Announcements, documentation, and research from the publisher or provider |
+| `repo_tecnico` | Releases, changelogs, and technical artifacts in repositories |
+| `comunidad` | Community launches, discussions, and practitioner reports |
+| `medio_secundario` | Independent reporting and coverage from specialist media |
+
+Combine candidate events across groups before selecting signals. The group identifies where discovery started. Classify each signal's evidence as primary or secondary based on who originated the claim.
+
 ## Search and Select
 
 1. Obtain the current date and time zone from context; use `America/Mexico_City` for AI Radar snapshots. Never reuse the date of a previous example as today's date.
@@ -39,6 +58,8 @@ For the current `1.0.0` contract, use `data/daily/YYYY-MM-DD.json`. Include `sch
 Actions use `execution_status: not_executed`; technical validation uses `not_independently_tested`. Source confirmation uses `primary_source_confirmed` or `secondary_sources_only`. If independent tests were performed, do not hide them under these statuses: document the evidence and explicitly adapt the contract before recording them.
 
 Do not silently overwrite a file from the same day. Preserve existing signals, deduplicate by event, and merge new signals with traceability when an update is requested; if intent is ambiguous, preserve the original and ask for direction before replacing it. Keep historical research identified as historical, and do not change its date to make it appear current.
+
+After saving and validating a daily snapshot, identify its Monday in `America/Mexico_City`. If the user also requested weekly persistence, hand off to `guardar-semanales-airadar` for that week and report the API outcome. If the week is still open, report when it closes.
 
 ## Verify and Deliver
 

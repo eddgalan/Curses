@@ -1,0 +1,30 @@
+{
+  "notion_data_source": "collection://43e7760b-1959-81f8-940b-000ba3391d7b",
+  "synced_at": "2026-12-22T22:46:38Z",
+  "sources_by_category": {
+    "fuentes_oficial": [
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/"
+      }
+    ],
+    "repo_tecnico": [
+      {
+        "name": "Hugging Face Transformers",
+        "url": "https://github.com/huggingface/transformers"
+      }
+    ],
+    "comunidad": [
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com/"
+      }
+    ],
+    "medio_secundario": [
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/"
+      }
+    ]
+  }
+}
