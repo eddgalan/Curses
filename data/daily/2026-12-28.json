@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-28",
+  "timezone": "America/Mexico_City",
+  "saved_at": "2026-12-29T02:34:18.332Z",
+  "language": "es",
+  "methodology": "Revisión del 22 al 28 de diciembre de 2026 con corte del día en Ciudad de México. Se consultaron en Notion las fuentes activas OpenAI News, Hugging Face Transformers, Hacker News y TechCrunch AI. Se amplió la búsqueda a anuncios y documentación oficial para confirmar fechas, capacidades y disponibilidad. El orden refleja utilidad editorial para equipos que construyen con IA. Las recomendaciones son propuestas de prueba.",
+  "signals": [
+    {
+      "id": "vercel-ai-gateway-auto-routing-beta",
+      "title": "Vercel abre la beta pública de Auto Routing en AI Gateway",
+      "news_date": "2026-12-26",
+      "tags": [
+        "infraestructura",
+        "inferencia",
+        "vercel"
+      ],
+      "sources": [
+        {
+          "id": "vercel-changelog",
+          "name": "Registro de cambios de Vercel",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "vercel-docs",
+          "name": "Documentación de Vercel AI Gateway",
+          "url": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        }
+      ],
+      "evidence": {
+        "summary": "AI Gateway selecciona un modelo para cada solicitud de texto dirigida a vercel/auto. Vercel documenta afinidad con la caché de prompts y metadata que identifica las decisiones de enrutamiento.",
+        "source_ids": [
+          "vercel-changelog",
+          "vercel-docs"
+        ],
+        "limitations": [
+          "Está en beta pública y usa las credenciales de proveedor de Vercel. El ahorro y la latencia dependen de la carga y del modelo seleccionado."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "Los equipos con flujos de distinta complejidad pueden evaluar si la selección administrada reduce el costo de mantener sus propias reglas."
+      },
+      "action": {
+        "recommendation": "Comparar vercel/auto y un modelo fijo en un conjunto de tareas representativas. Medir éxito, costo total por tarea y latencia p95.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Beta pública para solicitudes de texto de AI Gateway.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "nvidia-nemotron-dory-2-0-4b",
+      "title": "NVIDIA publica Dory2.0 4B con cómputo ajustable en inferencia",
+      "news_date": "2026-12-22",
+      "tags": [
+        "inferencia",
+        "modelos-locales",
+        "pesos-abiertos"
+      ],
+      "sources": [
+        {
+          "id": "nvidia-research",
+          "name": "NVIDIA Research",
+          "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "transformers-pr",
+          "name": "Pull request de Hugging Face Transformers",
+          "url": "https://github.com/huggingface/transformers/pull/52466",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        }
+      ],
+      "evidence": {
+        "summary": "NVIDIA publicó un modelo de 4 mil millones de parámetros que reutiliza un bloque de capas de una a cuatro veces por token. El anuncio indica un contexto máximo de 256 mil tokens y pesos en BF16, NVFP4 y GGUF.",
+        "source_ids": [
+          "nvidia-research",
+          "transformers-pr"
+        ],
+        "limitations": [
+          "Los resultados comparativos son de NVIDIA. La integración de Transformers consultada sigue en borrador."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Un solo conjunto de pesos permite evaluar varios presupuestos de cómputo para tareas locales de distinta dificultad."
+      },
+      "action": {
+        "recommendation": "Comparar una, dos y cuatro iteraciones en el mismo hardware y conjunto de tareas. Registrar aciertos, latencia y pico de memoria.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Pesos publicados. La compatibilidad depende del runtime.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "moonshot-kimi-k3-2-flash",
+      "title": "Moonshot presenta Kimi K3.2 Flash con entrada de imagen y video",
+      "news_date": "2026-12-22",
+      "tags": [
+        "inferencia",
+        "modelos",
+        "multimodal"
+      ],
+      "sources": [
+        {
+          "id": "kimi-blog",
+          "name": "Blog técnico de Moonshot AI",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "kimi-api",
+          "name": "Guía de la API de Kimi",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "testing-catalog",
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/moonshot-ai-launches-kimi-k3-2-flash-with-1m-context/",
+          "type": "secondary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "vercel-kimi-release",
+          "name": "Registro de cambios de Vercel",
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        }
+      ],
+      "evidence": {
+        "summary": "Moonshot presentó un modelo para tareas frecuentes y sensibles a la latencia. Su guía describe el identificador kimi-k3.2-flash, una ventana de contexto de un millón de tokens y entrada nativa de imagen y video. Vercel anunció acceso mediante AI Gateway el 25 de diciembre.",
+        "source_ids": [
+          "kimi-blog",
+          "kimi-api",
+          "testing-catalog",
+          "vercel-kimi-release"
+        ],
+        "limitations": [
+          "La cobertura del lanzamiento distinguía el acceso inicial en productos de Kimi del despliegue de la API. La documentación de la API no confirma el acceso de una cuenta concreta."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Es un candidato para comparar alternativas de extracción y clasificación multimodal en tareas repetitivas."
+      },
+      "action": {
+        "recommendation": "Confirmar acceso con una cuenta de prueba y comparar exactitud, latencia y costo sobre un lote pequeño de imágenes y videos con respuestas esperadas.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Disponible en los productos de Kimi y en Vercel AI Gateway. La guía describe también la API directa de Kimi.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "cognition-devin-iphone-ipad",
+      "title": "Cognition lleva Devin a iPhone y iPad",
+      "news_date": "2026-12-22",
+      "tags": [
+        "agentes",
+        "desarrollo",
+        "movil"
+      ],
+      "sources": [
+        {
+          "id": "devin-mobile",
+          "name": "Cognition · Devin Mobile",
+          "url": "https://devin.ai/mobile",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "techcrunch",
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "type": "secondary",
+          "accessed_on": "2026-12-28"
+        }
+      ],
+      "evidence": {
+        "summary": "Las sesiones se ejecutan en la nube de Devin. La app para iPhone y iPad permite iniciar sesiones, atender solicitudes del agente y revisar pull requests desde el dispositivo.",
+        "source_ids": [
+          "devin-mobile",
+          "techcrunch"
+        ],
+        "limitations": [
+          "La disponibilidad de la app confirma el flujo anunciado. Su utilidad para revisar cambios complejos desde una pantalla móvil sigue sin probarse en este radar."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Puede acortar la espera para desbloquear tareas de ingeniería cuando el responsable no está frente al equipo."
+      },
+      "action": {
+        "recommendation": "Probar un pull request pequeño de documentación o pruebas y medir el tiempo hasta la revisión con la protección de rama habitual.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Aplicación para iPhone y iPad enlazada desde la página oficial.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "openai-sound-chatgpt-codex",
+      "title": "OpenAI incorpora generación de audio en ChatGPT y Codex",
+      "news_date": "2026-12-23",
+      "tags": [
+        "audio",
+        "codex",
+        "multimodal"
+      ],
+      "sources": [
+        {
+          "id": "sound-system-card",
+          "name": "Ficha de seguridad de OpenAI Sound",
+          "url": "https://deploymentsafety.openai.com/sound/introduction",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        },
+        {
+          "id": "openai-help",
+          "name": "Centro de ayuda de OpenAI",
+          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+          "type": "primary",
+          "accessed_on": "2026-12-28"
+        }
+      ],
+      "evidence": {
+        "summary": "OpenAI describe generación de efectos, ambientes y voz sintética a partir de texto. El centro de ayuda indica disponibilidad en la web y escritorio para planes de pago y ausencia de esta capacidad en la API.",
+        "source_ids": [
+          "sound-system-card",
+          "openai-help"
+        ],
+        "limitations": [
+          "La herramienta genera audio nuevo a partir de texto y no usa grabaciones como entrada. La calidad y precisión temporal no se evaluaron en este radar."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Puede reducir el tiempo de prototipar efectos y ambientes en juegos, animaciones y demostraciones."
+      },
+      "action": {
+        "recommendation": "Crear un efecto original para una escena corta y revisar sincronización, volumen y facilidad para iterar.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "En ChatGPT y Codex para planes de pago según OpenAI, con límites de uso.",
+        "validation": "not_independently_tested"
+      }
+    }
+  ]
+}

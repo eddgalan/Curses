@@ -97,6 +97,31 @@ snapshot write endpoint.
 - `GET /api/radar/runs?date=2026-12-22` returns `{ runs }` with metadata and signal counts for
   every revision on that date. Omit `date` to list all revisions, newest capture date first.
 
+### Ranking dashboard
+
+The Spanish-language dashboard is available at `/`. The Next.js page in `app/` reads the
+latest saved revision for each capture date from `ai_radar.runs`, `ai_radar.signals`, and
+`ai_radar.sources` on the server. The browser receives the ranking fields used by the dashboard.
+Search matches signal titles and tags. Filters use the capture date and the reference URL's
+domain. Summary counts reflect the filtered results. The default order is impact descending,
+then news date descending, with eight signals per page.
+
+Use Node.js 24 and run the dashboard locally from the repository root.
+
+```bash
+npm ci
+AIRADAR_RANKING_MODE=fixtures npm run dev
+```
+
+Open `http://localhost:3000/`. Fixture mode reads and validates the dated files in
+`data/daily/` and is labeled in the dashboard. To use Supabase, run `npm run dev` with
+`SUPABASE_DATABASE_URL` and `SUPABASE_DATABASE_CA` set as described below and leave
+`AIRADAR_RANKING_MODE` unset or set it to `supabase`. The dashboard shows an error with a retry
+action if the configured source fails.
+
+The development and build scripts use Next.js with webpack to process Tailwind CSS through
+PostCSS.
+
 ### Development setup
 
 1. Use the existing Supabase project `My Org / ai-radar` (ref `vxfjwkmbihmvzenjjbfq`).
@@ -108,8 +133,10 @@ snapshot write endpoint.
    password interactively with `\password ai_radar_api` in `psql`. The inherited role grants
    select and insert on the three daily tables.
 3. Set `SUPABASE_DATABASE_URL` to the shared transaction pooler's URL (port 6543) with username
-   `ai_radar_api.<project-ref>`. The server verifies the TLS certificate and disables prepared
-   statements. Set `AIRADAR_WRITE_TOKEN` to a generated secret. Run `npm run dev` to start
+   `ai_radar_api.<project-ref>`. Set `SUPABASE_DATABASE_CA` to the PEM certificate from Supabase
+   Database Settings. It also accepts a single line with literal `\n` separators. The server
+   validates TLS and disables prepared statements. Set `AIRADAR_WRITE_TOKEN` to a generated secret.
+   Run `npm run dev` to start
    the local server. Set `AIRADAR_API_URL=http://localhost:3000` and the same
    `AIRADAR_WRITE_TOKEN` for the local caller. Remote API URLs use HTTPS. See
    [the environment template](.env.example). Use environment variables or a local `.env.local`
@@ -138,7 +165,7 @@ require separate approval.
 
 The stack should be kept simple so the course focus is Codex, not the framework.
 
-- Frontend: HTML, CSS, and JavaScript.
+- Frontend: HTML, CSS, TailwindCSS and JavaScript.
 - Domain: reusable JavaScript modules.
 - CLI: `airadar` for internal project commands.
 - Local automation: Node.js scripts.

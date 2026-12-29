@@ -6,8 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "save-daily": "node scripts/save-daily.js",
     "test": "node --test"
@@ -19,5 +19,9 @@
     "postgres": "4.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.1",
+    "tailwindcss": "4.3.1"
   }
 }

@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #1c1f1d;
+  --panel: #131815;
+  --surface: #171e1a;
+  --highlight: #243b2e;
+  --line: #35443b;
+  --text: #ecf3ee;
+  --muted: #a7b9ad;
+  --green: #a3efc4;
+  --focus: #8cd8fc;
+}
+
+body {
+  margin: 0;
+  padding: 6px 3px;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:is(button, input, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.radar-shell {
+  width: 100%;
+  min-height: calc(100svh - 12px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.ranking-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 164px) minmax(0, 170px);
+  gap: 8px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ranking-toolbar :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ranking-toolbar input {
+  padding-inline-start: 29px;
+}
+
+.ranking-toolbar input::placeholder {
+  color: var(--muted);
+}
+
+.search-field {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  inset: 11px auto auto 10px;
+  width: 12px;
+  height: 12px;
+  border: 1.25px solid var(--muted);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.search-icon::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 5px;
+  border-top: 1.25px solid var(--muted);
+  transform: rotate(45deg);
+  transform-origin: left;
+}
+
+.ranking-content {
+  padding: 22px 24px 24px;
+}
+
+.ranking-heading {
+  margin-bottom: 12px;
+}
+
+.ranking-content h1 {
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+
+.ranking-heading p,
+.ranking-footer {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ranking-stats {
+  margin-bottom: 14px;
+}
+
+.stat {
+  min-width: 0;
+  min-height: 76px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.stat-highlight {
+  background: var(--highlight);
+}
+
+.stat dt {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.stat dd {
+  margin-top: 10px;
+  font-size: 23px;
+  font-weight: 720;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-table-frame {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.ranking-table thead {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ranking-table thead th {
+  padding: 7px 12px;
+  font-weight: 650;
+}
+
+.ranking-table tbody :is(td, th) {
+  height: 56px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sort-button {
+  margin: -4px;
+  padding: 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.sort-button:hover {
+  color: var(--text);
+  background: var(--highlight);
+}
+
+.rank-number {
+  width: 40px;
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-impact {
+  width: 11%;
+}
+
+.rank-sources {
+  width: 9%;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-status {
+  width: 12%;
+}
+
+.signal-title {
+  display: block;
+  font-weight: 670;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.signal-date {
+  display: block;
+  margin-top: 1px;
+}
+
+.signal-date,
+.signal-tags,
+.verification {
+  font-size: 10px;
+}
+
+.signal-date,
+.signal-tags {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.signal-tags {
+  margin-top: 3px;
+  list-style: none;
+}
+
+.signal-tags li {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.impact {
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.impact-high,
+.verification-confirmed {
+  color: var(--green);
+}
+
+.impact-medium_high {
+  color: #e2d7a3;
+}
+
+.verification {
+  white-space: nowrap;
+}
+
+.verification::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.12em;
+  content: "";
+}
+
+.mobile-label {
+  display: none;
+}
+
+.ranking-footer {
+  margin-top: 9px;
+}
+
+.pagination button,
+.state-action {
+  min-width: 24px;
+  min-height: 25px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+}
+
+.pagination button[aria-current],
+.pagination button:not(:disabled):hover,
+.state-action:hover {
+  background: var(--highlight);
+  color: var(--text);
+}
+
+.state-panel {
+  margin-top: 12px;
+  padding: 32px 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.state-action {
+  min-height: 36px;
+  margin-top: 12px;
+  padding-inline: 12px;
+  color: var(--text);
+}
+
+@media (max-width: 639px) {
+  .ranking-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+
+  .ranking-toolbar,
+  .ranking-content {
+    padding-inline: 13px;
+  }
+
+  .ranking-toolbar :is(input, select) {
+    min-height: 42px;
+  }
+
+  .ranking-toolbar input {
+    font-size: 16px;
+  }
+
+  .search-icon {
+    inset-block-start: 14px;
+  }
+
+  .ranking-content h1 {
+    font-size: 24px;
+  }
+
+  .ranking-table,
+  .ranking-table :is(thead, tbody) {
+    display: block;
+  }
+
+  .ranking-table thead tr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ranking-table thead :is(.rank-number, .rank-sources, .rank-status) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .ranking-table tbody tr {
+    display: grid;
+    grid-template-columns: 24px repeat(3, minmax(0, 1fr));
+    padding: 10px;
+    border-top: 1px solid var(--line);
+    gap: 5px 8px;
+  }
+
+  .ranking-table :is(th, td) {
+    width: auto;
+  }
+
+  .ranking-table tbody :is(th, td) {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .ranking-table tbody .rank-signal {
+    grid-column: 2 / -1;
+  }
+
+  .ranking-table tbody .rank-impact {
+    grid-column: 2;
+  }
+
+  .mobile-label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .sort-button {
+    min-height: 28px;
+  }
+
+  .pagination button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
