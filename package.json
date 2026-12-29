@@ -1,0 +1,23 @@
+{
+  "name": "ai-radar",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "save-daily": "node scripts/save-daily.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ajv": "8.21.0",
+    "ajv-formats": "3.0.1",
+    "next": "16.5.3",
+    "postgres": "4.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

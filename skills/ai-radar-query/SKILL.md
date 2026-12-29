@@ -11,7 +11,7 @@ Execute the Python tool for requests to consult saved signals. Respond in the us
 
 Read repository instructions. Locate the AI Radar repository from the current working directory or its parents, checking for both `scripts/query-signals.py` and `schemas/daily-signals.schema.json`. If the user specifies a repository, use that location. If neither context nor the working directory identifies the repository, ask for its path. Do not hardcode a particular user's home directory.
 
-The executable tool is `scripts/query-signals.py` in that repository. Run it through the available shell tool with Python 3.9 or newer; it requires only the standard library. Resolve its absolute path when running outside the repository root. This is a local CLI, not a registered MCP endpoint.
+The executable tool is `scripts/query-signals.py` in that repository. Run it through the available shell tool with Python 3.9 or newer and Node.js 24. Run `npm ci` in the repository first if dependencies are missing. Resolve its absolute path when running outside the repository root. This is a local CLI, not a registered MCP endpoint.
 
 ## Map the Request to Arguments
 

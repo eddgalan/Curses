@@ -1,4 +1,4 @@
-"""Behavioral checks for the read-only Python CLI; no external packages needed."""
+"""Behavioral checks for the read-only Python CLI and its shared Node validator."""
 
 import json
 from pathlib import Path
@@ -16,9 +16,10 @@ class QuerySignalsTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.path = Path(self.directory.name) / "2026-10-22.json"
+        fixture_path = SCRIPT.parent.parent / "data" / "daily" / "2026-10-22.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
         self.snapshot = {
-            "schema_version": "1.0.0", "date": "2026-10-22",
-            "timezone": "America/Mexico_City",
+            **fixture,
             "signals": [
                 {"id": "a", "title": "Zeta", "news_date": "2026-10-20",
                  "impact": {"level": "high"}, "evidence": {"summary": "Preserve me"}},
@@ -30,6 +31,16 @@ class QuerySignalsTests(unittest.TestCase):
                  "impact": {"level": "low"}},
             ],
         }
+        template = fixture["signals"][0]
+        self.snapshot["signals"] = [
+            {
+                **template,
+                **signal,
+                "impact": {**template["impact"], **signal["impact"]},
+                "evidence": {**template["evidence"], **signal.get("evidence", {})},
+            }
+            for signal in self.snapshot["signals"]
+        ]
         self.path.write_text(json.dumps(self.snapshot), encoding="utf-8")
 
     def run_query(self, *arguments):

@@ -10,6 +10,7 @@ Store one snapshot per research day in `data/daily/YYYY-MM-DD.json`. The filenam
 
 - `id`: stable kebab-case identifier, unique within the snapshot; reuse it when tracking the same event on later days.
 - `title`, `news_date`: identify the news item.
+- `tags`: optional unique lowercase kebab-case labels for exact filtering in the Radar API.
 - `sources`: source identifiers, names, HTTPS URLs, primary/secondary classification, and consultation dates. Source identifiers must be unique within each signal.
 - `evidence`: factual summary, references to that signal's source identifiers, and explicit limitations.
 - `impact`: editorial assessment and level: `low`, `medium`, `medium_high`, or `high`. This is not a measured performance score.
@@ -20,4 +21,4 @@ Store one snapshot per research day in `data/daily/YYYY-MM-DD.json`. The filenam
 
 Validate files against the schema using a Draft 2020-12 validator with date, date-time, and URI format checks enabled. Also check filename/date agreement, unique signal/source identifiers, and that evidence references resolve within each signal; JSON Schema alone does not enforce these relationships.
 
-No package scripts or validator dependencies are configured yet. Future incompatible changes require a new contract version. The first snapshot preserves the five signals researched in the conversation; it does not represent an automated collector or exhaustive ranking.
+Run `npm run save-daily -- --day YYYY-MM-DD` to validate a local snapshot and print its date and signal count. Future incompatible changes require a new contract version. The first snapshot preserves the five signals researched in the conversation; it does not represent an automated collector or exhaustive ranking.

@@ -59,10 +59,10 @@ Actions use `execution_status: not_executed`; technical validation uses `not_ind
 
 Do not silently overwrite a file from the same day. Preserve existing signals, deduplicate by event, and merge new signals with traceability when an update is requested; if intent is ambiguous, preserve the original and ask for direction before replacing it. Keep historical research identified as historical, and do not change its date to make it appear current.
 
-After saving and validating a daily snapshot, identify its Monday in `America/Mexico_City`. If the user also requested weekly persistence, hand off to `guardar-semanales-airadar` for that week and report the API outcome. If the week is still open, report when it closes.
+After saving and validating a daily snapshot, keep it local for routine research. If the user explicitly requests Supabase persistence, follow `../guardar-senales-airadar/SKILL.md` with the date from the validated local snapshot and report the API receipt.
 
 ## Verify and Deliver
 
-Validate the JSON against the schema with a validator supporting its version and format checks. Also check filename/date agreement, unique identifiers, and evidence references resolving to sources within the same signal. Use available tools; if only partial checks are possible, explain their scope and do not claim full schema validation.
+Run `npm run save-daily -- --day YYYY-MM-DD` from the repository root after saving. This validates the full daily contract, including dates, IDs, and evidence references, without making a network request.
 
 Present signals with a cutoff date and links next to supported facts. If files were saved, link the JSON and any new contract, and state what was checked. Disclose material limitations without turning announcements into recommendations for automatic adoption.

@@ -5,6 +5,7 @@ import argparse
 from datetime import date, datetime
 import json
 from pathlib import Path
+import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
@@ -42,32 +43,14 @@ class JsonArgumentParser(argparse.ArgumentParser):
 
 def load_snapshot(data_dir, day):
     path = data_dir / f"{day}.json"
-    with path.open(encoding="utf-8") as stream:
-        snapshot = json.load(stream)
-    if not isinstance(snapshot, dict) or snapshot.get("schema_version") != "1.0.0":
-        raise ValueError("expected an AI Radar snapshot with schema_version 1.0.0")
-    if snapshot.get("date") != day or snapshot.get("timezone") != TIMEZONE:
-        raise ValueError("snapshot date or timezone does not match the daily contract")
-    signals = snapshot.get("signals")
-    if not isinstance(signals, list):
-        raise ValueError("snapshot signals must be an array")
-    seen_ids = set()
-    for signal in signals:
-        if not isinstance(signal, dict):
-            raise ValueError("each signal must be an object")
-        for key in ("id", "title", "news_date"):
-            if not isinstance(signal.get(key), str) or not signal[key]:
-                raise ValueError(f"each signal requires a nonempty {key}")
-        parse_day(signal["news_date"])
-        impact = signal.get("impact")
-        if (not isinstance(impact, dict)
-                or not isinstance(impact.get("level"), str)
-                or impact["level"] not in IMPACT_RANK):
-            raise ValueError(f"invalid impact level for signal {signal['id']}")
-        if signal["id"] in seen_ids:
-            raise ValueError(f"duplicate signal id: {signal['id']}")
-        seen_ids.add(signal["id"])
-    return snapshot
+    validator = Path(__file__).with_name("read-daily-snapshot.js")
+    result = subprocess.run(
+        ["node", str(validator), str(path), day],
+        capture_output=True, encoding="utf-8", check=False,
+    )
+    if result.returncode != 0:
+        raise ValueError(result.stderr.strip() or "snapshot validation failed")
+    return json.loads(result.stdout)
 
 
 def select_signals(snapshot, limit, sort_by, order):

@@ -34,98 +34,105 @@ By the end of the course, AI Radar should be able to:
 - save traces of decisions and validations,
 - deploy with controlled infrastructure.
 
-## Initial State
-
-The starter contains:
-
-- `README.md`
-- `.gitignore`
-
-The first class uses this state to show how `AGENTS.md` changes the way Codex understands a project before writing code.
-
 ## Daily Research Snapshots
 
-The repository now includes a local data contract and the first daily research snapshot:
+`data/daily/` holds local snapshots under the [daily contract](docs/daily-signals-contract.md).
+The checked-in examples are dated 2026-10-22 and 2026-12-22. `lib/` contains the shared
+Draft 2020-12 validator, daily persistence logic, and API handler. `scripts/` holds the local
+commands, `app/api/` holds the Next.js route, `supabase/migrations/` holds the database
+migration, and `tests/` holds the Node and Python checks.
 
-- `schemas/daily-signals.schema.json`: version 1.0.0 JSON Schema for daily signals.
-- `docs/daily-signals-contract.md`: field definitions, evidence rules, and validation requirements.
-- `data/daily/2026-10-22.json`: five researched signals, including sources, evidence, impact, recommended actions, and verification status.
-
-Automated collection is not implemented. Query saved signals with Python 3.9+ (standard library only):
-
-```bash
-python3 scripts/query-signals.py --day 2026-10-22 --limit 3 --sort impact --order desc
-```
-
-`--day` (alias `--date`) defaults to today in `America/Mexico_City`; `--limit` (alias `-n`) defaults to 5.
-`--sort` accepts `news_date` (default), `impact`, `title`, or `original`; `--order` accepts `asc` or `desc` (default).
-Impact ranks `high > medium_high > medium > low`; equal values preserve file order. For `original`, `asc`
-preserves file order and `desc` reverses it. Sorting happens before limiting. If fewer than N signals exist,
-all available signals are returned. `--data-dir PATH` overrides the default repository `data/daily/` directory.
-
-Success writes JSON to stdout, including `total`, `returned`, `query`, and complete `signals`. Errors write JSON
-to stderr with a nonzero exit code; a missing date never falls back to another day. The command does not modify files.
-Query output is a selection envelope, not a daily snapshot; the tool checks version, dates, sortable fields,
-and unique IDs, but does not perform full JSON Schema validation.
-
-`scripts/` contains the local query tool; `tests/` contains its Python CLI tests. Run them with:
-
-```bash
-python3 -m unittest discover -s tests -p 'test_*.py'
-```
-
-The `skills/ai-radar-query/` skill runs this tool for saved-signal requests. The `skills/ai-radar-news/` skill
-handles fresh web research and daily collection. It reads active sources from the
-[AI Radar Resources](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa) table in Notion before searching the web.
-`config/resources.json` stores the last complete read, grouped by source category for the research subagents.
-If Notion is unavailable, the skill reports whether it used the cache or continued with open web discovery.
-
-## Weekly Persistence
-
-Weekly collections use the saved daily snapshots. They group by capture date, Monday through Sunday in
-`America/Mexico_City`, and preserve the original news date. When the same signal ID appears on multiple
-days, the latest capture supplies its payload. The collection records included and missing days and preserves
-each included day's methodology, including any Notion fallback.
-
-With Node.js 24, install the pinned dependencies and preview a closed week from the repository root.
+Install dependencies with Node.js 24. The read-only query command also uses Python 3.9 or later.
 
 ```bash
 npm ci
-npm run save-weekly -- --week-start 2026-10-19
-npm test
+python3 scripts/query-signals.py --day 2026-10-22 --limit 3 --sort impact --order desc
+npm run save-daily -- --day 2026-12-22
 ```
 
-Omit `--week-start` to use the latest closed week. A preview needs no credentials and makes no network request.
-After reviewing its coverage, use `npm run save-weekly -- --week-start YYYY-MM-DD --apply` to write through the API.
-Add `--allow-partial` only when the missing dates are accepted. The `guardar-semanales-airadar` skill follows the
-same workflow. The news skill hands off only when weekly persistence was requested.
+Both commands validate the snapshot against the full contract and check the filename against
+its capture date. They default to today in `America/Mexico_City`. A missing date fails with a JSON
+error. The query can read another directory via `--data-dir PATH`. It sorts before applying the
+limit, preserving ties in file order. `--sort` accepts `news_date` (default), `impact`, `title`, or
+`original`. `--order` accepts `asc` or `desc` (default). Impact ranks
+`high > medium_high > medium > low`. The default limit is 5. The query outputs the complete
+selected signals with totals and query parameters.
+
+The `ai-radar-query` skill reads local snapshots. The `ai-radar-news` skill collects fresh
+research and saves it locally. It reads the active sources in Notion and caches the last complete
+read in `config/resources.json`. The skill reports which sources it used when Notion is unavailable.
+[AI Radar Resources](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa)
+
+## Daily Persistence
+
+`npm run save-daily -- --day YYYY-MM-DD` prints the capture date and signal count without network
+access. For an explicitly requested Supabase save, add `--apply` to submit that snapshot through the
+API. The [guardar-senales-airadar skill](skills/guardar-senales-airadar/SKILL.md) follows this
+workflow. If the API receipt is missing, keep the local snapshot and retry with the same file and
+date.
+
+`POST /api/daily-snapshots` accepts a complete daily snapshot and requires
+`Authorization: Bearer <token>`. It returns `{ id, created, date, signal_count }` with `201` for a
+new revision or `200` for an identical retry. The fingerprint ignores `saved_at` and object key
+order, and preserves signal order. A change in content or signal order creates a new revision.
+Each revision is stored in `ai_radar.runs`, its ordered signals in `ai_radar.signals`, and
+each signal's sources in `ai_radar.sources`. The transaction commits all three together.
+Errors return `401` for invalid
+credentials, `400` for malformed JSON, `422` for contract violations, or `503` when storage fails.
+
+### Radar API
+
+All three routes use the same `Authorization: Bearer <AIRADAR_WRITE_TOKEN>` header as the
+snapshot write endpoint.
+
+- `POST /api/radar/import-daily` takes `{"date":"2026-12-22"}`. It validates the deployed
+  `data/daily/YYYY-MM-DD.json` file and returns the same receipt and `201` or `200` status as
+  the snapshot write endpoint. A missing file returns `404` and an invalid file returns `422`.
+  A deployment can import files that were included in its build.
+- `GET /api/radar/signals?date=2026-12-22&count=5&corder=desc&status=primary_source_confirmed&tag=models`
+  returns `{ signals }`, with `run_id`, capture `date`, `position`, and the full `signal` in each
+  result. Filters are optional. The query uses the revision with the latest `saved_at` for each
+  capture date. `count` defaults to 5 and accepts 1 to 100. `corder` accepts `asc` or `desc`
+  (default) for news date. `status` filters verification and `tag` matches an optional tag exactly.
+- `GET /api/radar/runs?date=2026-12-22` returns `{ runs }` with metadata and signal counts for
+  every revision on that date. Omit `date` to list all revisions, newest capture date first.
 
 ### Development setup
 
-1. In the Supabase plugin, select the approved organization and development project and verify `SELECT 1`.
-   Apply the versioned migration in `supabase/migrations/` to that project. The migration installs a private
-   `ai_radar` schema with `weekly_snapshots` and `weekly_signals`. Keep this schema outside the Supabase Data API.
-2. In an approved Postgres admin session, provision the runtime login separately. For example, in `psql` run
-   `CREATE ROLE ai_radar_api LOGIN INHERIT IN ROLE ai_radar_writer;` and then `\password ai_radar_api` to set a
-   generated password interactively. Use the login in the project's shared transaction pooler URL, with the
-   username `ai_radar_api.<project-ref>`. The API uses a single connection per warm instance, validates TLS
-   certificates, and disables prepared statements. The runtime role can read and insert weekly rows.
-3. Configure `SUPABASE_DATABASE_URL` and a generated `AIRADAR_WRITE_TOKEN` for the approved Vercel Preview
-   deployment backed by `ai-radar-dev`. Set `AIRADAR_API_URL` to that deployment's base URL and the same `AIRADAR_WRITE_TOKEN` for the
-   caller. The caller does not need the Postgres URL. See `.env.example` for variable names and keep values
-   in local untracked environment files or your secret store.
-4. Verify a synthetic write in development before importing historical data. Verify the resulting rows with the
-   Supabase plugin. Repeat the request and check it returns the same ID without adding rows.
+1. Use the existing Supabase project `My Org / ai-radar` (ref `vxfjwkmbihmvzenjjbfq`).
+   Verify the project ref and run `SELECT 1` with the Supabase plugin before changing the database.
+   Check the database history and apply pending migrations in `supabase/migrations/` in order.
+   Keep `ai_radar` outside the Supabase Data API's exposed schemas.
+2. In an approved Postgres admin session, create the API login with
+   `CREATE ROLE ai_radar_api LOGIN INHERIT IN ROLE ai_radar_writer;` and set its generated
+   password interactively with `\password ai_radar_api` in `psql`. The inherited role grants
+   select and insert on the three daily tables.
+3. Set `SUPABASE_DATABASE_URL` to the shared transaction pooler's URL (port 6543) with username
+   `ai_radar_api.<project-ref>`. The server verifies the TLS certificate and disables prepared
+   statements. Set `AIRADAR_WRITE_TOKEN` to a generated secret. Run `npm run dev` to start
+   the local server. Set `AIRADAR_API_URL=http://localhost:3000` and the same
+   `AIRADAR_WRITE_TOKEN` for the local caller. Remote API URLs use HTTPS. See
+   [the environment template](.env.example). Use environment variables or a local `.env.local`
+   file for values. Vercel Preview and its secrets require separate approval.
+   For Data API checks, use the project URL in `SUPABASE_URL` and its publishable key in
+   `SUPABASE_API_KEY`. The Next.js write route connects through `SUPABASE_DATABASE_URL`.
+4. After approval for a remote test, submit a synthetic snapshot through the API and verify the
+   revision and signal count in Supabase. Retry in parallel to verify the UUID and row count.
+   Send changed content to verify a second revision, then simulate a signal insertion failure
+   and check that the transaction leaves no partial rows.
 
-`POST /api/weekly-snapshots` requires `Authorization: Bearer <token>` and a JSON body with `week_start`,
-`snapshots` (complete daily contract 1.0.0 objects), and optional `allow_partial`. Its response contains the
-collection `id`, `created`, `week_start`, `included_days`, `missing_days`, and `signal_count`. A new collection
-returns `201`, an identical retry `200`, a partial week awaiting approval `409`, and a storage outage `503`.
-Changed collection content creates a new immutable version. Use the same input after an unconfirmed write.
+Run the local checks from the repository root.
 
-Creating cloud resources, applying the migration or provisioning a login remotely, setting Vercel secrets and
-deploying, importing history, enabling a schedule, and promoting to production each require their applicable
-approval. Verify the target project before any remote write.
+```bash
+npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
+npm run build
+```
+
+## Pending Work
+
+Weekly collections remain planned. Historical imports, scheduled writes, and production promotion
+require separate approval.
 
 ## Target Stack
 
@@ -136,7 +143,7 @@ The stack should be kept simple so the course focus is Codex, not the framework.
 - CLI: `airadar` for internal project commands.
 - Local automation: Node.js scripts.
 - Agent-friendly project: Dekk when there are commands that both humans and agents should use.
-- API: Vercel Functions when endpoints are needed.
+- API: Next.js App Router on the Node.js runtime, with Vercel Preview planned.
 - Local data: fixtures and snapshots before connecting external services.
 - Database: Supabase when the local contract is already working.
 - QA: `node:test` for domain and Playwright when there's a visual interface.
