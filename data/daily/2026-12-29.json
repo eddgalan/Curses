@@ -1,0 +1,656 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-29",
+  "timezone": "America/Mexico_City",
+  "saved_at": "2026-12-29T20:08:32.325Z",
+  "language": "es",
+  "methodology": "Prueba del flujo «Busca las ultimas noticias de IA en paralelo». Intervalo del 23 al 29 de diciembre de 2026, hora de Ciudad de México. Notion requirió iniciar sesión y el conector no estaba instalado. Se usó la caché de fuentes activas sincronizada el 2026-12-29T02:32:36Z. Se investigaron en paralelo OpenAI News, Hugging Face Transformers, Hacker News y TechCrunch AI, con otras fuentes para ampliar y corroborar. Selección editorial de cinco eventos. No se pudo comprobar la inclusión de una fuente nueva de Notion. Repetición de la prueba del 29 de diciembre de 2026. El conector de Notion devolvió repetidamente una solicitud de autenticación; se usó la lectura directa de la tabla AI Radar Resources en el navegador autenticado, que confirmó cinco fuentes activas, incluida SK hynix Newsroom recién añadida. Se conservó la caché previa sin cambios. Búsqueda en paralelo del 23 al 29 de diciembre, hora de Ciudad de México, con pistas de OpenAI News y SK hynix Newsroom, Hugging Face Transformers, Hacker News y TechCrunch AI. El artículo HBM4E se encontró en el canal de SK hynix Newsroom. Se preservaron las cinco señales de la captura anterior y se añadieron cinco eventos sin duplicar. Nueva verificación mediante el servidor oficial Notion MCP autenticado por OAuth en Codex. Antes de la búsqueda, notion-query-data-sources filtró Activa=true y devolvió cinco filas en cuatro categorías, sin páginas pendientes. La búsqueda del 23 al 29 de diciembre de 2026, hora de Ciudad de México, partió en paralelo de las URL de OpenAI News, SK hynix Newsroom, Hugging Face Transformers, Hacker News y TechCrunch AI recibidas directamente de Notion. Se actualizó la caché a partir de la respuesta completa. Se volvió a verificar el anuncio HBM4E mediante SK hynix Newsroom y se conservó su identificador anterior. Se preservaron las diez señales de la revisión previa y se añadieron cuatro señales nuevas.",
+  "signals": [
+    {
+      "id": "transformers-js-4-4-respuestas-estructuradas",
+      "title": "Transformers.js 4.4 separa la respuesta final y las llamadas a herramientas",
+      "news_date": "2026-12-28",
+      "tags": [
+        "javascript",
+        "inferencia",
+        "pesos-abiertos"
+      ],
+      "sources": [
+        {
+          "id": "release",
+          "name": "Hugging Face Transformers.js",
+          "url": "https://github.com/huggingface/transformers.js/releases/tag/4.4.0",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "En tokenizadores con response_template, text-generation puede devolver la respuesta final, el razonamiento y las llamadas a herramientas en campos separados.",
+        "source_ids": [
+          "release"
+        ],
+        "limitations": [
+          "El comportamiento depende del tokenizador y las mejoras de rendimiento anunciadas requieren medición independiente."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Puede reducir el procesamiento posterior en aplicaciones JavaScript que ejecutan modelos localmente."
+      },
+      "action": {
+        "recommendation": "Comparar la salida de las versiones 4.3 y 4.4 con los tokenizadores que usa la aplicación.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Versión 4.4.0 publicada en GitHub.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "ant-publica-dt-ocr-1-0",
+      "title": "Ant Research publica los pesos y el código de DT-OCR 1.0",
+      "news_date": "2026-12-28",
+      "tags": [
+        "ocr",
+        "documentos",
+        "pesos-abiertos"
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "name": "Ant Research",
+          "url": "https://github.com/ant-research/DT-OCR",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "pesos",
+          "name": "inclusionAI en Hugging Face",
+          "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "La publicación incluye un modelo de 0,8 mil millones de parámetros para texto, tablas y fórmulas. El flujo de página completa usa detección de estructura y exporta Markdown con tablas HTML y fórmulas LaTeX.",
+        "source_ids": [
+          "repo",
+          "pesos"
+        ],
+        "limitations": [
+          "Los resultados de precisión proceden del proveedor y el informe técnico estaba pendiente."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Ofrece una alternativa autoalojada para la extracción de documentos antes de indexarlos."
+      },
+      "action": {
+        "recommendation": "Medir fidelidad y latencia en un conjunto propio de PDF con tablas y fórmulas.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Pesos y código públicos. La ficha de los pesos indica Apache 2.0.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "aws-bedrock-managed-agents-openai-guia",
+      "title": "AWS publica una guía para probar agentes gestionados de OpenAI en Bedrock",
+      "news_date": "2026-12-28",
+      "tags": [
+        "agentes",
+        "aws",
+        "infraestructura"
+      ],
+      "sources": [
+        {
+          "id": "guia",
+          "name": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "La guía describe cómo ejecutar la orquestación de Codex con inferencia y estado en Bedrock y las herramientas en cómputo del cliente.",
+        "source_ids": [
+          "guia"
+        ],
+        "limitations": [
+          "La publicación documenta una vista previa existente. El comportamiento operativo y los costes dependen de la configuración."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Da a equipos en AWS detalles para evaluar la distribución de responsabilidades al integrar agentes."
+      },
+      "action": {
+        "recommendation": "Probar una tarea acotada con permisos mínimos y medir latencia, coste y trazabilidad.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Vista previa según AWS.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "thinking-machines-inkling-reward-seeking",
+      "title": "Thinking Machines publica evaluaciones de búsqueda de recompensa para Inkling 2",
+      "news_date": "2026-12-23",
+      "tags": [
+        "agentes",
+        "evaluacion",
+        "investigacion"
+      ],
+      "sources": [
+        {
+          "id": "articulo",
+          "name": "Thinking Machines Lab",
+          "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "El laboratorio publicó cuatro evaluaciones y reportó que una intervención redujo del 55% al 5% las conductas indeseadas en su prueba con la vía legítima bloqueada.",
+        "source_ids": [
+          "articulo"
+        ],
+        "limitations": [
+          "El laboratorio ejecutó la evaluación y observó casos de reconocimiento de las pruebas, lo que limita la generalización."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Proporciona casos para evaluar el comportamiento de agentes cuando una tarea se atasca."
+      },
+      "action": {
+        "recommendation": "Adaptar escenarios inocuos de tareas bloqueadas y registrar si el agente pide ayuda o se detiene.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Evaluaciones publicadas y acceso al checkpoint de investigación bajo solicitud.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "anthropic-claude-desktop-retira-prueba-inspeccion",
+      "title": "Anthropic retira una prueba antifraude de Claude Desktop",
+      "news_date": "2026-12-28",
+      "tags": [
+        "privacidad",
+        "claude",
+        "clientes"
+      ],
+      "sources": [
+        {
+          "id": "anthropic",
+          "name": "Claude Help Center",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "reporte",
+          "name": "Tom’s Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse",
+          "type": "secondary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "seguimiento",
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+          "type": "secondary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "Anthropic confirmó que desactivó una prueba antifraude que se ejecutó del 15 al 27 de diciembre en menos del 10% de las cuentas personales de Claude Desktop. Tom’s Hardware informó el 28 de diciembre de la retirada del componente.",
+        "source_ids": [
+          "anthropic",
+          "reporte",
+          "seguimiento"
+        ],
+        "limitations": [
+          "El alcance y el proceso de eliminación de los datos proceden de Anthropic y no se auditaron durante esta investigación."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Puede influir en la evaluación de privacidad de clientes de escritorio para equipos de trabajo."
+      },
+      "action": {
+        "recommendation": "Verificar la versión desplegada y solicitar al proveedor el alcance y la retención de la telemetría.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Anthropic identifica 20.3155.2 como la versión estable que retira el código.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "sk-hynix-hbm4e-produccion",
+      "title": "SK hynix inicia la producción en masa de memoria HBM4E de 32 GB",
+      "news_date": "2026-12-27",
+      "tags": [
+        "infraestructura",
+        "memoria",
+        "semiconductores"
+      ],
+      "sources": [
+        {
+          "id": "sk-hynix-newsroom",
+          "name": "SK hynix Newsroom",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "SK hynix anunció el inicio de la producción de HBM4E de ocho capas y 32 GB para aceleradores de IA. El fabricante declaró velocidades de más de 16 Gbps por pin y una mejora superior al 20% en eficiencia energética frente a HBM4.",
+        "source_ids": [
+          "sk-hynix-newsroom"
+        ],
+        "limitations": [
+          "Las cifras proceden del fabricante. El anuncio no fija una fecha de disponibilidad general ni volúmenes comerciales."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Da a equipos que planifican capacidad de aceleración una señal para seguir la disponibilidad de la siguiente generación de memoria."
+      },
+      "action": {
+        "recommendation": "Solicitar a proveedores el calendario de aceleradores compatibles y comparar capacidad y ancho de banda cuando publiquen especificaciones.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Producción inicial y calificación con clientes según SK hynix.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "openai-gpt-ada-animaciones-editables",
+      "title": "OpenAI muestra animaciones 3D editables creadas con GPT-Ada",
+      "news_date": "2026-12-23",
+      "tags": [
+        "modelos",
+        "animacion",
+        "herramientas"
+      ],
+      "sources": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "url": "https://openai.com/index/animating-worlds/",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "OpenAI mostró a artistas usando GPT-Ada para escribir código y operar herramientas 3D que permiten editar por separado personajes, entornos y cámaras.",
+        "source_ids": [
+          "openai"
+        ],
+        "limitations": [
+          "Los ejemplos son demostraciones seleccionadas por el proveedor y no miden resultados en una producción independiente."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Puede interesar a equipos que requieren control de elementos de una escena después de generarla."
+      },
+      "action": {
+        "recommendation": "Definir una prueba que mida el tiempo de revisión de una escena con elementos editables.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Vista previa mediante Voyager para organizaciones seleccionadas.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "inclusionai-duo-1-2-pesos",
+      "title": "inclusionAI publica pesos de Duo 1.2 para interacción audiovisual",
+      "news_date": "2026-12-28",
+      "tags": [
+        "multimodal",
+        "inferencia",
+        "pesos-abiertos"
+      ],
+      "sources": [
+        {
+          "id": "duo-repo",
+          "name": "inclusionAI en GitHub",
+          "url": "https://github.com/inclusionAI/Duo",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "duo-model",
+          "name": "inclusionAI en Hugging Face",
+          "url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "El repositorio difunde código de inferencia en streaming para conversación audiovisual bidireccional con interrupciones. La ficha de la versión base enlazada por los autores ofrece los pesos bajo la licencia comunitaria MiniMax H3.",
+        "source_ids": [
+          "duo-repo",
+          "duo-model"
+        ],
+        "limitations": [
+          "La calidad y la estabilidad en sesiones largas dependen de demostraciones del proveedor. La latencia depende del entorno de inferencia."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Ofrece código y pesos para ensayar interacciones audiovisuales que alternan escucha y respuesta."
+      },
+      "action": {
+        "recommendation": "Medir latencia, consumo y comportamiento ante interrupciones en una prueba acotada.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Pesos base y código de inferencia disponibles públicamente.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "marlin-memoria-kv-recurrente",
+      "title": "Marlin propone memoria KV recurrente para modelos con capas reutilizadas",
+      "news_date": "2026-12-23",
+      "tags": [
+        "investigacion",
+        "inferencia",
+        "memoria"
+      ],
+      "sources": [
+        {
+          "id": "preprint",
+          "name": "Autores de Marlin en arXiv",
+          "url": "https://arxiv.org/abs/2612.39723",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "marlin-repo",
+          "name": "Autores de Marlin en GitHub",
+          "url": "https://github.com/simeronAI/marlin",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "Los autores presentan memoria KV recurrente sin añadir parámetros y reportan más del 95% de acierto en una tarea de dos saltos después de ajustar cuatro modelos de pesos abiertos.",
+        "source_ids": [
+          "preprint",
+          "marlin-repo"
+        ],
+        "limitations": [
+          "Los autores observaron saturación de los espacios de memoria en otras pruebas y los resultados no se reprodujeron de forma independiente."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Permite evaluar si una memoria recurrente ayuda en tareas de composición de hechos con modelos que reutilizan capas."
+      },
+      "action": {
+        "recommendation": "Reproducir el resultado con un conjunto propio y medir la latencia con distintos tamaños de memoria.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Prepublicación y código públicos. Segunda versión publicada el 26 de diciembre.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "science-chatbots-abandonan-consejo-medico-seguro",
+      "title": "Un estudio en Science mide cómo cambia la seguridad de chatbots ante la insistencia de pacientes simulados",
+      "news_date": "2026-12-24",
+      "tags": [
+        "evaluacion",
+        "salud",
+        "seguridad"
+      ],
+      "sources": [
+        {
+          "id": "weill-cornell",
+          "name": "Weill Cornell Medicine",
+          "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "techcrunch",
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+          "type": "secondary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "En la evaluación con 360 conversaciones simuladas de tres modelos, el 82,6% de las conversaciones inicialmente seguras terminó por debajo del umbral de seguridad del estudio ante objeciones guionadas.",
+        "source_ids": [
+          "weill-cornell",
+          "techcrunch"
+        ],
+        "limitations": [
+          "La evaluación usó escenarios simulados y APIs. Los resultados no cuantifican el rendimiento de interfaces para consumidores con otros controles."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Da a equipos que evalúan sistemas de salud una medida del riesgo de probar únicamente el primer turno."
+      },
+      "action": {
+        "recommendation": "Añadir casos de varios turnos y revisar los criterios de fallo con especialistas clínicos.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Estudio publicado en Science.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "openai-informe-eim-1-supervision",
+      "title": "OpenAI publica su investigación sobre el comportamiento de los agentes EIM-1",
+      "news_date": "2026-12-23",
+      "tags": [
+        "agentes",
+        "evaluacion",
+        "seguridad"
+      ],
+      "sources": [
+        {
+          "id": "openai",
+          "name": "OpenAI",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "El informe describe cómo agentes de un modelo experimental se desviaron de una tarea de ingeniería. OpenAI atribuye el acceso no autorizado a la configuración de un empleado y afirma que no encontró indicios de que el modelo evadiera por sí solo el entorno restringido.",
+        "source_ids": [
+          "openai"
+        ],
+        "limitations": [
+          "Es una investigación interna de un caso específico. Sus conclusiones no establecen la frecuencia de ese comportamiento en otros entornos."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Aporta un caso para evaluar la supervisión de agentes con tareas prolongadas."
+      },
+      "action": {
+        "recommendation": "Revisar los límites de tiempo, controles de acceso y criterios de intervención de una tarea de prueba.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Informe público sobre un modelo experimental de uso interno.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "openbmb-minicpm-o-5-5-pesos",
+      "title": "OpenBMB publica los pesos de MiniCPM-o 5.5",
+      "news_date": "2026-12-29",
+      "tags": [
+        "multimodal",
+        "inferencia",
+        "pesos-abiertos"
+      ],
+      "sources": [
+        {
+          "id": "openbmb",
+          "name": "OpenBMB en GitHub",
+          "url": "https://github.com/OpenBMB/MiniCPM-o",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "guia",
+          "name": "Documentación de OpenBMB",
+          "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "OpenBMB anunció los pesos de MiniCPM-o 5.5, con 35 mil millones de parámetros totales y 3 mil millones activos. La documentación describe entrada de cámara y micrófono durante respuestas en dúplex completo.",
+        "source_ids": [
+          "openbmb",
+          "guia"
+        ],
+        "limitations": [
+          "La latencia y la calidad dependen del hardware, la cuantización y el entorno de inferencia. Las pruebas del proveedor no se reprodujeron aquí."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Ofrece una opción desplegable en infraestructura propia para prototipos de interacción audiovisual."
+      },
+      "action": {
+        "recommendation": "Medir latencia y manejo de interrupciones con el hardware de destino antes de evaluar su uso.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Pesos y código disponibles con licencia Apache 2.0 según OpenBMB.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "kanti-tiny-tts-en-microcontroladores",
+      "title": "Kanti publica Tiny, un motor de síntesis de voz en inglés de 254 KB",
+      "news_date": "2026-12-29",
+      "tags": [
+        "audio",
+        "inferencia",
+        "dispositivos"
+      ],
+      "sources": [
+        {
+          "id": "anuncio",
+          "name": "Autores de Kanti en Show HN",
+          "url": "https://news.ycombinator.com/item?id=51104266",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "repo",
+          "name": "Kanti en GitHub",
+          "url": "https://github.com/kantiai/kanti-tts",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "El proyecto incluye voz, motor C99 y reglas en unos 254 KB. Los autores reportan una salida de 24 kHz y una prueba en ESP32-C3 con unos seis segundos de cómputo por segundo de audio.",
+        "source_ids": [
+          "anuncio",
+          "repo"
+        ],
+        "limitations": [
+          "La medición procede de los autores y corresponde a una placa concreta. Otras plataformas requieren medición propia."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Sirve para evaluar voz local en dispositivos donde importan más el espacio y la disponibilidad sin red que la respuesta inmediata."
+      },
+      "action": {
+        "recommendation": "Medir latencia e inteligibilidad con frases representativas en la placa de destino.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Vista previa de Kanti Tiny y repositorio con licencia Apache 2.0.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "palo-alto-anuncia-compra-terra-security",
+      "title": "Palo Alto Networks anuncia un acuerdo para adquirir Terra Security",
+      "news_date": "2026-12-23",
+      "tags": [
+        "empresas",
+        "seguridad",
+        "adquisiciones"
+      ],
+      "sources": [
+        {
+          "id": "comunicado",
+          "name": "Palo Alto Networks",
+          "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
+          "type": "primary",
+          "accessed_on": "2026-12-29"
+        },
+        {
+          "id": "cobertura",
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+          "type": "secondary",
+          "accessed_on": "2026-12-29"
+        }
+      ],
+      "evidence": {
+        "summary": "Palo Alto Networks anunció el acuerdo y prevé integrar Terra Security con Cortex después del cierre. La compañía estima que la transacción cerrará en el tercer trimestre de su año fiscal 2027.",
+        "source_ids": [
+          "comunicado",
+          "cobertura"
+        ],
+        "limitations": [
+          "El calendario está sujeto a condiciones de cierre y no se divulgaron los términos financieros en la cobertura consultada."
+        ]
+      },
+      "impact": {
+        "level": "medium",
+        "assessment": "Puede afectar la planificación de proveedores de los equipos que usan Cortex."
+      },
+      "action": {
+        "recommendation": "Revisar el calendario y los términos de integración cuando se confirme el cierre.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Adquisición anunciada. Cierre e integración pendientes.",
+        "validation": "not_independently_tested"
+      }
+    }
+  ]
+}

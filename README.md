@@ -63,6 +63,9 @@ research and saves it locally. It reads the active sources in Notion and caches 
 read in `config/resources.json`. The skill reports which sources it used when Notion is unavailable.
 [AI Radar Resources](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa)
 
+See the [Notion MCP setup and verification guide](docs/notion-mcp.md) to authorize Codex,
+check live source access, or troubleshoot an authentication loop.
+
 ## Daily Persistence
 
 `npm run save-daily -- --day YYYY-MM-DD` prints the capture date and signal count without network
@@ -103,7 +106,7 @@ The Spanish-language dashboard is available at `/`. The Next.js page in `app/` r
 latest saved revision for each capture date from `ai_radar.runs`, `ai_radar.signals`, and
 `ai_radar.sources` on the server. The browser receives the ranking fields used by the dashboard.
 Search matches signal titles and tags. Filters use the capture date and the reference URL's
-domain. Summary counts reflect the filtered results. The default order is impact descending,
+domain. The capture count and summary reflect all filtered results before pagination. The default order is impact descending,
 then news date descending, with eight signals per page.
 
 Use Node.js 24 and run the dashboard locally from the repository root.
@@ -155,6 +158,32 @@ npm test
 python3 -m unittest discover -s tests -p 'test_*.py'
 npm run build
 ```
+
+### Vercel configuration
+
+Use the **Next.js** preset, the repository root, and **Node.js 24.x**. Set the install command
+to `npm ci` and the build command to `npm run build` (`next build --webpack`). Leave the output
+directory on the framework default. For a Git deployment, use the `codex` branch or the branch
+that contains the reviewed AI Radar commit.
+
+Set these server-side variables in the Vercel project's **Production** environment.
+
+| Variable | Value |
+| --- | --- |
+| `SUPABASE_DATABASE_URL` | Secret. Supabase transaction pooler URL on port `6543` with the restricted `ai_radar_api.<project-ref>` login described above. |
+| `SUPABASE_DATABASE_CA` | Supabase database CA in PEM format. Vercel can store it with real line breaks or as one line with literal `\n` separators. |
+| `AIRADAR_WRITE_TOKEN` | Secret. Generated bearer token for all four API routes, including the two GET routes. Give the same environment-specific token to authorized callers. |
+| `AIRADAR_RANKING_MODE` | Optional. Leave unset or set to `supabase` for live data. Use `fixtures` to display the snapshots included in the build. |
+
+Keep credentials out of Git and `NEXT_PUBLIC_` variables. Use separate database credentials and
+tokens for any Preview environment that needs API access. Set `AIRADAR_API_URL` in the calling
+script or automation. `SUPABASE_URL` and `SUPABASE_API_KEY` are for separate Data API checks.
+
+The dashboard at `/` serves ranking fields without authentication, so confirm those fields are
+intended for public access. Verify both Supabase migrations and the restricted login before
+releasing. Once an authorized deployment is available, check that `/` displays live data and
+that the API rejects unauthenticated requests and accepts an authenticated read. Snapshots in
+`data/daily/` are packaged with the build. Loading them into Supabase is a separate import.
 
 ## Pending Work
 

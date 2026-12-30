@@ -1,8 +1,12 @@
 {
   "notion_data_source": "collection://43e7760b-1959-81f8-940b-000ba3391d7b",
-  "synced_at": "2026-12-29T02:32:36Z",
+  "synced_at": "2026-12-29T20:07:51.677Z",
   "sources_by_category": {
     "fuentes_oficial": [
+      {
+        "name": "SK hynix Newsroom",
+        "url": "https://news.skhynix.com/en/"
+      },
       {
         "name": "OpenAI News",
         "url": "https://openai.com/news/"
