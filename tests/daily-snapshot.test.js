@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import fixture from '../data/daily/2026-10-22.json' with { type: 'json' };
 import recentFixture from '../data/daily/2026-12-22.json' with { type: 'json' };
-import { readSnapshot, snapshotFingerprint, validateSnapshot } from '../lib/daily-snapshot.js';
+import { readSnapshot, snapshotFingerprint, validateDay, validateSnapshot } from '../lib/daily-snapshot.js';
 import { handleDailySnapshot } from '../lib/daily-snapshot-handler.js';
 
 test('both checked-in snapshots satisfy the daily contract', () => {
@@ -40,6 +40,38 @@ test('IDs and evidence references are scoped correctly', () => {
   const missingSource = structuredClone(fixture);
   missingSource.signals[0].evidence.source_ids.push('missing-evidence');
   assert.throws(() => validateSnapshot(missingSource), /missing source/);
+});
+
+test('capture dates exclude year zero in the CLI and snapshot contract', () => {
+  assert.equal(validateDay('0001-01-01'), '0001-01-01');
+  assert.throws(() => validateDay('0000-01-01'), /valid YYYY-MM-DD/);
+  assert.throws(() => validateSnapshot({ ...fixture, date: '0000-01-01' }), /\/date /);
+  assert.throws(
+    () => validateSnapshot({ ...fixture, saved_at: '0000-01-01T00:00:00Z' }),
+    /\/saved_at /,
+  );
+  const script = fileURLToPath(new URL('../scripts/save-daily.js', import.meta.url));
+  const child = spawnSync(process.execPath, [script, '--day', '0000-01-01'], { encoding: 'utf8' });
+  assert.equal(child.status, 1);
+  assert.match(JSON.parse(child.stderr).error, /valid YYYY-MM-DD/);
+});
+
+test('primary confirmation requires a primary source cited as evidence', () => {
+  const snapshot = structuredClone(fixture);
+  const [signal] = snapshot.signals;
+  signal.sources.forEach(source => { source.type = 'secondary'; });
+  signal.status.verification = 'primary_source_confirmed';
+  assert.throws(() => validateSnapshot(snapshot), /evidence\/source_ids must cite a primary source/);
+
+  signal.sources.push({ ...signal.sources[0], id: 'primary-citation', type: 'primary' });
+  assert.throws(() => validateSnapshot(snapshot), /evidence\/source_ids must cite a primary source/);
+  signal.evidence.source_ids.push('primary-citation');
+  assert.doesNotThrow(() => validateSnapshot(snapshot));
+
+  signal.evidence.source_ids.pop();
+  signal.sources.pop();
+  signal.status.verification = 'secondary_sources_only';
+  assert.doesNotThrow(() => validateSnapshot(snapshot));
 });
 
 test('a dated file is required and its capture date must match its filename', t => {
@@ -112,6 +144,28 @@ test('API distinguishes malformed JSON, invalid contracts and unavailable storag
     assert.ok(!error.error.includes(unavailable));
   }
   assert.equal(calls, 1);
+});
+
+test('API rejects invalid capture dates, source URLs and primary evidence before storage', async () => {
+  const invalid = [
+    [/\/date /, snapshot => { snapshot.date = '0000-01-01'; }],
+    [/\/signals\/0\/sources\/0\/url /, snapshot => { snapshot.signals[0].sources[0].url = 'https://example.com:65536/'; }],
+    [/\/signals\/0\/evidence\/source_ids /, snapshot => {
+      const [signal] = snapshot.signals;
+      signal.sources.forEach(source => { source.type = 'secondary'; });
+      signal.status.verification = 'primary_source_confirmed';
+    }],
+  ];
+  let writes = 0;
+  const store = () => { writes += 1; };
+  for (const [message, change] of invalid) {
+    const snapshot = structuredClone(fixture);
+    change(snapshot);
+    const response = await handleDailySnapshot(request(JSON.stringify(snapshot), `Bearer ${token}`), { token, store });
+    assert.equal(response.status, 422);
+    assert.match((await response.json()).error, message);
+  }
+  assert.equal(writes, 0);
 });
 
 test('API returns a receipt for both new and existing revisions', async () => {

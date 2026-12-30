@@ -31,7 +31,7 @@ test('import checks the date and file, then returns the normal persistence recei
     },
   };
 
-  for (const invalid of ['{', '{}', '{"date":"../secrets"}', '{"date":"2026-02-30"}']) {
+  for (const invalid of ['{', '{}', '{"date":"../secrets"}', '{"date":"2026-02-30"}', '{"date":"0000-01-01"}']) {
     assert.equal((await importDailySnapshot(importRequest(invalid), dependencies)).status, 400);
   }
   assert.equal((await importDailySnapshot(importRequest(body), dependencies)).status, 404);
