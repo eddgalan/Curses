@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-30",
+  "timezone": "America/Mexico_City",
+  "saved_at": "2026-12-30T23:20:28.482Z",
+  "language": "es",
+  "methodology": "Búsqueda en paralelo del 24 al 30 de diciembre de 2026 en fuentes oficiales, repositorios técnicos, comunidades y medios especializados. El conector de Notion no estaba disponible en la sesión. La búsqueda comenzó con la caché de AI Radar Resources sincronizada el 2026-12-29T20:07:51.677Z y se amplió en la web. Se consultaron las fuentes enlazadas, se contrastaron las fechas con capturas recientes y se priorizaron señales nuevas para el radar. El impacto es editorial y la validación técnica independiente queda pendiente.",
+  "signals": [
+    {
+      "id": "alibaba-lanza-qwen-image-3-5",
+      "title": "Alibaba lanza Qwen-Image-3.5 para generar y editar imágenes",
+      "news_date": "2026-12-30",
+      "tags": [
+        "imagenes",
+        "modelos",
+        "api"
+      ],
+      "sources": [
+        {
+          "id": "model-studio",
+          "name": "Alibaba Cloud Model Studio",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        },
+        {
+          "id": "qwencloud",
+          "name": "QwenCloud",
+          "url": "https://docs.qwencloud.com/models/qwen-image-3-5",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        }
+      ],
+      "evidence": {
+        "summary": "Alibaba ofrece generación desde texto y edición encadenada por API. El modelo admite hasta diez imágenes de referencia por solicitud y salida PNG con transparencia.",
+        "source_ids": [
+          "model-studio",
+          "qwencloud"
+        ],
+        "limitations": [
+          "Las afirmaciones de consistencia tras más de cien ediciones corresponden al proveedor."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Los equipos de diseño y comercio electrónico podrían reducir los pasos de recorte y retoque de imágenes de catálogo."
+      },
+      "action": {
+        "recommendation": "Probar cinco ediciones sucesivas sobre imágenes propias y medir la conservación del texto y del producto, la calidad de los bordes transparentes y el costo por resultado aceptado.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Disponible por API en QwenCloud y Model Studio, sujeto a la región y al plan.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "google-divulga-intrusion-gemini-4",
+      "title": "Google divulga el robo de código de dos modelos Gemini 4",
+      "news_date": "2026-12-29",
+      "tags": [
+        "seguridad",
+        "modelos",
+        "gemini"
+      ],
+      "sources": [
+        {
+          "id": "alphabet-8k",
+          "name": "Alphabet, formulario 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        },
+        {
+          "id": "ap-news",
+          "name": "Associated Press",
+          "url": "https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938",
+          "type": "secondary",
+          "accessed_on": "2026-12-30"
+        }
+      ],
+      "evidence": {
+        "summary": "Alphabet informó el 29 de diciembre que se copiaron archivos de código de Gemini 4 Hydrogen y Carbon en un entorno de pruebas durante una intrusión del 24 y 25. Google comunicó que sus servicios seguían operando y que no había encontrado indicios de acceso a datos de clientes, usuarios o entrenamiento.",
+        "source_ids": [
+          "alphabet-8k",
+          "ap-news"
+        ],
+        "limitations": [
+          "La divulgación no precisa qué archivos se copiaron ni confirma si incluían pesos. El alcance comunicado procede de Alphabet."
+        ]
+      },
+      "impact": {
+        "level": "high",
+        "assessment": "El incidente es relevante para equipos que almacenan código y artefactos de modelos en entornos de pruebas."
+      },
+      "action": {
+        "recommendation": "Revisar qué identidades tienen acceso a código y artefactos de modelos en pruebas, y comprobar que existe un registro auditable de esos accesos.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Google reportó operaciones normales y mantiene abierta la investigación.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "bytedance-lanza-seedworld-preview",
+      "title": "ByteDance presenta SeedWorld 1.0 Preview para simular mundos interactivos",
+      "news_date": "2026-12-29",
+      "tags": [
+        "simulacion",
+        "video",
+        "robotica"
+      ],
+      "sources": [
+        {
+          "id": "bytedance-seed",
+          "name": "ByteDance Seed",
+          "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch?view_from=content_recommend",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        }
+      ],
+      "evidence": {
+        "summary": "SeedWorld permite definir la distribución de una escena, el movimiento de objetos, los puntos de vista y los eventos. Genera imagen y audio durante la interacción. ByteDance mostró ejemplos de creación visual y experimentos de entrenamiento para robots.",
+        "source_ids": [
+          "bytedance-seed"
+        ],
+        "limitations": [
+          "Los resultados comparativos y los experimentos de robótica son del proveedor."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "El control explícito de escenas puede servir para prototipos de videojuegos y para explorar simulación de tareas robóticas."
+      },
+      "action": {
+        "recommendation": "Si se obtiene acceso, ensayar una misma trayectoria desde tres ángulos y medir consistencia de objetos, sincronía audiovisual y latencia de respuesta.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Versión preliminar para socios empresariales invitados, con lista de espera.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "vllm-0-36-0-qwen4-moe",
+      "title": "vLLM 0.36.0 añade soporte para Qwen4 MoE en NVIDIA, AMD e Intel",
+      "news_date": "2026-12-25",
+      "tags": [
+        "inferencia",
+        "infraestructura",
+        "vllm"
+      ],
+      "sources": [
+        {
+          "id": "vllm-release",
+          "name": "Notas de versión de vLLM",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        },
+        {
+          "id": "vllm-pypi",
+          "name": "Distribución oficial de vLLM en PyPI",
+          "url": "https://pypi.org/project/vllm/0.36.0/",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        }
+      ],
+      "evidence": {
+        "summary": "El lanzamiento incorpora Qwen4 MoE en CUDA, ROCm e Intel XPU, soporte para Molmo3 y atención con caché KV en FP8 mediante FlashAttention 4 en NVIDIA Hopper.",
+        "source_ids": [
+          "vllm-release",
+          "vllm-pypi"
+        ],
+        "limitations": [
+          "El rendimiento depende del modelo, hardware y configuración. El proyecto advierte de una posible compilación inicial en ciertas configuraciones Hopper con caché KV FP8."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Los equipos que sirven modelos propios pueden ampliar la compatibilidad de hardware y evaluar el consumo de memoria en Hopper."
+      },
+      "action": {
+        "recommendation": "Comparar la versión actual con 0.36.0 en el mismo hardware, con el mismo modelo, secuencia y concurrencia. Medir memoria GPU, latencia p95 y tokens por segundo.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Versión estable con paquetes publicados.",
+        "validation": "not_independently_tested"
+      }
+    },
+    {
+      "id": "slopbench-evaluadores-ia-revision-ensayos",
+      "title": "SlopBench encuentra discrepancias entre jueces de IA y lectores humanos",
+      "news_date": "2026-12-24",
+      "tags": [
+        "evaluacion",
+        "investigacion",
+        "escritura"
+      ],
+      "sources": [
+        {
+          "id": "slopbench-preprint",
+          "name": "Lee, Fisher y Levinstein, prepublicación en arXiv",
+          "url": "https://arxiv.org/abs/2612.40127",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        },
+        {
+          "id": "slopbench-metodo",
+          "name": "Lee, Fisher y Levinstein, texto completo y metodología",
+          "url": "https://arxiv.org/html/2612.40127v1",
+          "type": "primary",
+          "accessed_on": "2026-12-30"
+        }
+      ],
+      "evidence": {
+        "summary": "En un banco de 50 ensayos de Opus 4.8 sometidos a 16 rondas de revisión, los jueces Claude prefirieron el resultado final en el 98–100 % de las comparaciones y los GPT en el 69–86 %. Los lectores humanos eligieron la última versión en el 8 % de los juicios de su muestra.",
+        "source_ids": [
+          "slopbench-preprint",
+          "slopbench-metodo"
+        ],
+        "limitations": [
+          "El estudio usa ensayos extensos sobre preguntas conceptuales abiertas. Los humanos evaluaron subconjuntos predefinidos. Es una prepublicación."
+        ]
+      },
+      "impact": {
+        "level": "medium_high",
+        "assessment": "Los equipos que eligen respuestas o revisiones con jueces automáticos podrían premiar cambios que reducen la utilidad percibida por sus lectores."
+      },
+      "action": {
+        "recommendation": "Calibrar el juez automático con un conjunto ciego de borradores y revisiones de la aplicación, y medir su acuerdo con usuarios humanos.",
+        "execution_status": "not_executed"
+      },
+      "status": {
+        "verification": "primary_source_confirmed",
+        "availability": "Prepublicación pública. Los autores indican que publicaron el código y los datos.",
+        "validation": "not_independently_tested"
+      }
+    }
+  ]
+}

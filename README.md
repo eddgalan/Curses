@@ -1,12 +1,153 @@
 # AI Radar
 
-AI Radar is the project of the advanced course at Codex.
+AI Radar es el proyecto práctico del curso avanzado de Codex. Organiza noticias de IA,
+herramientas, papers, repositorios y lanzamientos para que quienes construyen productos con IA
+puedan decidir qué vale la pena probar. Cada señal registra qué pasó, la fuente y su evidencia,
+el impacto estimado, una acción sugerida y el estado de verificación. Confirmar un anuncio en su
+fuente primaria y validar técnicamente lo anunciado son pasos distintos.
 
-The product's objective is to organize AI news, tools, papers, repos, and launches to turn them into actionable signals
-for builders: what happened, why it matters, how reliable it is, and what's worth trying.
+El repositorio implementa la investigación asistida por Codex, las capturas diarias en JSON,
+la consulta local, una API con persistencia en Supabase y un dashboard en español. También
+incluye la configuración documentada para desplegar en Vercel. Las recopilaciones semanales,
+la programación de escrituras, la CLI independiente `airadar` y la integración con Dekk
+siguen pendientes o forman parte de la visión del curso.
 
-Initial state: product definition, target stack, and initial rules. The implementation is built in layers during the
-course with Codex.
+## Cómo funciona AI Radar
+
+1. **Seleccionar fuentes.** Codex lee las filas activas de la tabla **AI Radar Resources** en
+   Notion mediante MCP. Tras una lectura completa, actualiza `config/resources.json`. Si falla
+   el acceso, el flujo usa la última caché válida disponible. Si carece de fuentes utilizables,
+   recurre a la búsqueda web abierta y registra el origen de las fuentes utilizadas.
+2. **Investigar y validar.** La skill `ai-radar-news` consulta fuentes oficiales, repositorios
+   técnicos, comunidades y medios especializados. Puede distribuir esos grupos entre subagentes
+   cuando la sesión permite delegar. Consolida coberturas del mismo evento y prioriza novedad,
+   impacto, evidencia y utilidad práctica. Si se solicita guardar, crea o actualiza la captura
+   `data/daily/YYYY-MM-DD.json` según el [contrato diario](docs/daily-signals-contract.md).
+   La fecha del archivo indica cuándo se recopiló la información en `America/Mexico_City`;
+   cada noticia conserva su propia fecha.
+3. **Consultar o persistir.** El script de Python consulta las capturas locales y devuelve JSON.
+   Para persistir un día en Supabase, el script de Node.js valida la captura y, con `--apply`,
+   la envía a `POST /api/daily-snapshots`. La API guarda la revisión, las señales y sus fuentes
+   en una sola transacción. Reenviar el mismo contenido recupera el recibo de la revisión existente.
+4. **Mostrar el ranking.** La página `/` de Next.js lee desde el servidor la revisión más reciente
+   de cada fecha en Supabase. El navegador recibe los campos del ranking para buscar y filtrar.
+   En modo `fixtures`, el servidor usa las capturas JSON locales o incluidas en el despliegue.
+   El ranking predeterminado ordena por impacto y fecha de la noticia.
+
+### Servicios y herramientas
+
+| Servicio o herramienta | Para qué se usa y cómo se conecta |
+| --- | --- |
+| **Codex CLI y app de escritorio** | Entornos de trabajo del curso. Codex aplica las reglas de `AGENTS.md`, ejecuta las skills, investiga en la web y usa conectores según los permisos de la sesión. El dashboard funciona por su cuenta como aplicación Next.js. |
+| **Notion** | Catálogo editorial de fuentes. La tabla contiene el nombre, la categoría, la URL y el indicador de actividad de cada fuente. Codex la consulta mediante el conector o el servidor MCP oficial con OAuth. |
+| **MCP (Model Context Protocol)** | Conecta Codex con herramientas externas. En el flujo diario da acceso al catálogo de Notion. El plugin de Supabase se usa para tareas de desarrollo, como comprobar el proyecto y revisar el estado de sus migraciones. |
+| **Web y repositorios externos** | Aportan evidencia para las señales. Codex consulta anuncios, documentación, papers y publicaciones de repositorios como GitHub. |
+| **Git y GitHub** | Versionan el código, el contrato, las skills y las capturas incluidas en el repositorio. GitHub contiene el historial del curso y los pull requests. Una rama revisada puede servir de origen para un despliegue de Vercel. |
+| **Supabase (PostgreSQL)** | Conserva las revisiones en `ai_radar.runs`, las señales ordenadas en `ai_radar.signals` y sus fuentes en `ai_radar.sources`. Next.js se conecta desde el servidor al pooler de transacciones mediante TLS y un usuario de base de datos con permisos acotados. |
+| **Vercel** | Plataforma prevista para alojar el dashboard y las rutas API de Next.js. Compila el repositorio y proporciona las variables de servidor del entorno de despliegue. La carga de las capturas en Supabase se ejecuta por separado. |
+| **Next.js, React y Tailwind CSS** | Next.js App Router sirve la página y la API en Node.js. React implementa la interfaz, y Tailwind CSS se procesa con PostCSS. |
+| **Node.js, npm, Ajv y Python** | Node.js 24 ejecuta la aplicación y los scripts. npm instala dependencias y ejecuta tareas. Ajv comprueba el esquema JSON. Python 3.9 o posterior ejecuta la consulta local y reutiliza el validador de Node.js. |
+| **Herramientas de pruebas** | `node:test` y `unittest` cubren la validación, la API, el ranking y las consultas locales. La skill de frontend usa Playwright para verificar la interfaz cuando está disponible. |
+
+[Catálogo de fuentes de Notion](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa) ·
+[Conexión de Notion con Codex](docs/notion-mcp.md) ·
+[Configuración de Supabase](#development-setup) · [Configuración de Vercel](#vercel-configuration)
+
+## Cómo se desarrolló el proyecto con Codex
+
+El curso empezó por definir el producto y las reglas en [`AGENTS.md`](AGENTS.md).
+Luego se estructuró la captura diaria, se creó la skill de investigación, se añadió una consulta
+local para reutilizar datos guardados y se practicó la investigación con subagentes. Los siguientes
+ejercicios trataron objetivos persistentes y modo rápido, conectaron Notion mediante MCP,
+añadieron persistencia relacional en Supabase y construyeron el dashboard con la app de Codex.
+Después se preparó la configuración de Vercel. El historial de Git registra explícitamente
+`/goal` y `/fast` en el commit `87bc8bf` y `/mcp` en `bb93e3b`.
+
+### Comandos de la sesión de Codex
+
+Escribe los comandos con `/` en el cuadro de conversación de Codex. En la CLI interactiva,
+`codex` abre la sesión y `/` muestra los comandos disponibles. La app de escritorio puede
+ofrecer controles equivalentes. La disponibilidad depende del cliente, la versión, el modelo
+y la configuración de la cuenta.
+
+| Comando | Qué hace y cómo se aplica en AI Radar |
+| --- | --- |
+| `/plan [petición]` | Activa el modo de planificación. Ejemplo — `/plan Diseña la persistencia diaria y define cómo comprobar los reintentos`. |
+| `/model` | Elige el modelo y, cuando esté disponible, el esfuerzo de razonamiento. Sirve para ajustar la sesión a una tarea como revisar la arquitectura o editar documentación. |
+| `/goal <objetivo>` | Fija una meta persistente para el hilo. Incluye un criterio observable, por ejemplo `/goal Implementa la validación diaria y termina cuando pase npm test`. En la CLI, `/goal` muestra la meta y `/goal edit`, `/goal pause`, `/goal resume` y `/goal clear` permiten gestionarla. |
+| `/fast` | Activa o desactiva el nivel de servicio rápido cuando el modelo lo ofrece. Ajusta la velocidad de la sesión. |
+| `/skills` | Muestra las skills disponibles para seleccionar una. También puedes escribir `$ai-radar-query` en la petición. |
+| `/permissions` | Abre el selector de permisos de la sesión. En AI Radar sirve para revisar los límites antes de editar archivos o usar herramientas externas. |
+| `/mcp` | Lista las herramientas MCP disponibles. `/mcp verbose` muestra detalles de los servidores. Consulta la guía de Notion para autorizar el conector. |
+| `/init` | Genera un borrador de `AGENTS.md` en un proyecto que comienza. AI Radar ya incluye sus instrucciones versionadas. |
+| `/status` y `/compact` | Inspecciona la configuración y el contexto disponible con `/status`. Usa `/compact` para resumir una conversación larga y liberar espacio de contexto. |
+| `/subagents` | Permite inspeccionar o cambiar al hilo de un subagente existente en clientes compatibles. La investigación por grupos de fuentes puede aprovechar esa delegación. |
+| `/diff` y `/review` | Muestra los cambios del árbol de trabajo o pide una revisión de código antes de integrar una modificación. |
+
+[Referencia oficial de comandos de Codex CLI](https://developers.openai.com/codex/cli/slash-commands)
+
+### Skills de AI Radar
+
+Una skill es un flujo reutilizable definido en un archivo `SKILL.md`, con un nombre, una
+descripción que orienta cuándo aplicarla e instrucciones para la tarea. Si la sesión la tiene
+cargada, Codex puede activarla por la descripción de la tarea o mediante una mención con `$`.
+Este repositorio versiona sus definiciones en `skills/`. Para que Codex las descubra desde
+una copia nueva del repositorio, puedes enlazar sus carpetas desde `.agents/skills/` o referir
+a Codex al `SKILL.md` correspondiente en la petición.
+
+| Skill | Cuándo usarla |
+| --- | --- |
+| [`ai-radar-news`](skills/ai-radar-news/SKILL.md) | Investigar novedades, verificar fuentes y crear una captura diaria si se solicita guardarla. |
+| [`ai-radar-query`](skills/ai-radar-query/SKILL.md) | Consultar señales ya guardadas por fecha, cantidad y orden mediante el script local de Python. |
+| [`guardar-senales-airadar`](skills/guardar-senales-airadar/SKILL.md) | Validar una captura existente, mostrar el conteo y persistirla en Supabase cuando se pide el guardado. |
+| [`desarrollo-frontend-airadar`](skills/desarrollo-frontend-airadar/SKILL.md) | Desarrollar y comprobar la interfaz con datos trazables, estados de carga y error, accesibilidad y evidencia visual. |
+
+La skill local `guardar-semanales-airadar` describe un flujo futuro. La versión del
+repositorio documentada aquí todavía carece del script `save-weekly` que requiere esa skill.
+[Documentación oficial de skills](https://developers.openai.com/codex/skills)
+
+### Permisos y credenciales
+
+- **Permisos de Codex.** El sandbox determina qué archivos, procesos y conexiones puede usar
+  la sesión. La política de aprobación controla cuándo se puede solicitar una excepción y
+  quién la revisa. `/permissions` muestra las opciones disponibles y `/status` ayuda a
+  confirmar la configuración activa. La lectura, la edición en el espacio de trabajo y
+  el acceso a la red dependen del perfil efectivo.
+- **Permisos de Notion.** OAuth autoriza la cuenta y el espacio de trabajo. Para leer las
+  fuentes, esa cuenta también debe tener acceso a la tabla **AI Radar Resources**.
+- **Permisos de la API y de Supabase.** Los clientes presentan `AIRADAR_WRITE_TOKEN` en las
+  cuatro rutas API protegidas, incluidas las de lectura. El servidor autentica por separado
+  su conexión a Postgres con el rol restringido. El dashboard público presenta los campos
+  del ranking. Guarda los secretos en la configuración del entorno o en `.env.local`.
+- **Permisos de despliegue.** Usa las variables del entorno correspondiente en Vercel.
+  Preview y producción deben contar con credenciales propias cuando ambos tengan acceso a
+  la API. La configuración de infraestructura y las pruebas remotas siguen el procedimiento
+  de autorización del proyecto.
+
+[Documentación oficial de permisos de Codex](https://developers.openai.com/codex/agent-approvals-security) ·
+[Plantilla de variables de entorno](.env.example)
+
+### Comandos del repositorio y de integración
+
+Ejecuta los comandos locales desde la raíz con Node.js 24. La consulta y las pruebas de
+Python requieren Python 3.9 o posterior.
+
+| Comando de terminal | Para qué sirve |
+| --- | --- |
+| `npm ci` | Instala las dependencias fijadas en `package-lock.json`. |
+| `AIRADAR_RANKING_MODE=fixtures npm run dev` | Inicia el dashboard local con las capturas del repositorio. Abre `http://localhost:3000/`. Con las variables de Supabase configuradas, `npm run dev` usa la base de datos por defecto. |
+| `python3 scripts/query-signals.py --day 2026-10-22 --limit 3 --sort impact --order desc` | Consulta hasta tres señales del día indicado y ordena por impacto descendente. |
+| `npm run save-daily -- --day 2026-12-22` | Valida la captura y muestra su fecha y conteo en local. Añade `--apply` para enviarla a la API configurada en `AIRADAR_API_URL`, con el token del entorno, cuando se haya solicitado persistirla. |
+| `npm test` | Ejecuta las pruebas Node.js del repositorio mediante `node --test`. |
+| `python3 -m unittest discover -s tests -p 'test_*.py'` | Ejecuta las pruebas del script de consulta local. |
+| `npm run build` y `npm start` | Compila Next.js con webpack e inicia localmente el resultado de producción, en ese orden. |
+| `codex mcp list` | Lista los servidores MCP configurados en la CLI. |
+| `codex mcp add notion --url https://mcp.notion.com/mcp` | Registra el servidor MCP oficial de Notion si todavía falta en la configuración. |
+| `codex mcp login notion` | Inicia el flujo OAuth para el servidor registrado. |
+
+[Guía de autorización y verificación de Notion](docs/notion-mcp.md)
+
+## Referencia técnica
 
 ## Problem
 
@@ -37,7 +178,7 @@ By the end of the course, AI Radar should be able to:
 ## Daily Research Snapshots
 
 `data/daily/` holds local snapshots under the [daily contract](docs/daily-signals-contract.md).
-The checked-in examples are dated 2026-10-22 and 2026-12-22. `lib/` contains the shared
+The checked-in examples include 2026-10-22 and 2026-12-22. `lib/` contains the shared
 Draft 2020-12 validator, daily persistence logic, and API handler. `scripts/` holds the local
 commands, `app/api/` holds the Next.js route, `supabase/migrations/` holds the database
 migration, and `tests/` holds the Node and Python checks.
