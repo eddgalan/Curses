@@ -63,6 +63,9 @@ research and saves it locally. It reads the active sources in Notion and caches 
 read in `config/resources.json`. The skill reports which sources it used when Notion is unavailable.
 [AI Radar Resources](https://app.notion.com/p/43e7760b19598130abdffc2ba0af3cfa)
 
+See the [Notion MCP setup and verification guide](docs/notion-mcp.md) to authorize Codex,
+check live source access, or troubleshoot an authentication loop.
+
 ## Daily Persistence
 
 `npm run save-daily -- --day YYYY-MM-DD` prints the capture date and signal count without network
@@ -103,7 +106,7 @@ The Spanish-language dashboard is available at `/`. The Next.js page in `app/` r
 latest saved revision for each capture date from `ai_radar.runs`, `ai_radar.signals`, and
 `ai_radar.sources` on the server. The browser receives the ranking fields used by the dashboard.
 Search matches signal titles and tags. Filters use the capture date and the reference URL's
-domain. Summary counts reflect the filtered results. The default order is impact descending,
+domain. The capture count and summary reflect all filtered results before pagination. The default order is impact descending,
 then news date descending, with eight signals per page.
 
 Use Node.js 24 and run the dashboard locally from the repository root.

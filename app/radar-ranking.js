@@ -149,7 +149,7 @@ export function RadarRanking({ mode, dates, signals, sources }) {
   const offset = (currentPage - 1) * pageSize;
   const displayed = ranked.slice(offset, offset + pageSize);
   const hasFilters = Boolean(filters.search.trim() || filters.date || filters.source);
-  const captureCount = filters.date ? 1 : dates.length;
+  const captureCount = summary.captures;
   const captureLabel = captureCount === 1 ? 'captura' : 'capturas';
   const localLabel = captureCount === 1 ? 'local' : 'locales';
 
